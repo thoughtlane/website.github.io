@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="robots" content="noindex" />
+  <title>Thanks, you're in | Thoughtlane</title>
+  <link rel="icon" href="assets/thoughtlane-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/join.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="logo" href="index.html">
+      <img src="assets/thoughtlane-mark.svg" alt="Thoughtlane" width="112" height="112" />
+      <span>Thoughtlane</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html#about">About</a>
+      <a href="index.html#products">Products</a>
+      <a href="sales-pitch.html">For schools</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main class="join-page">
+    <section class="join-hero">
+      <p class="eyebrow">You're in</p>
+      <h1 id="hello">Thanks for joining.</h1>
+      <p class="join-lede">We'll be in touch soon with updates and the first talk.</p>
+    </section>
+
+    <section class="join-card-section">
+      <div class="join-wrap narrow">
+        <div class="join-card">
+          <p class="eyebrow">The biggest help</p>
+          <h2>Forward this to one person who would care.</h2>
+          <p class="sub">Here is a message you can use or change:</p>
+          <div class="blurb" id="blurb"></div>
+          <div class="actions">
+            <a class="btn btn-primary" id="mailBtn" href="#">Open in email</a>
+            <button type="button" class="btn btn-ghost" id="copyBtn">Copy message</button>
+          </div>
+        </div>
+
+        <div class="join-card" id="sponsor">
+          <p class="eyebrow">Sponsor a student</p>
+          <h2>Students and teachers should not have to pay.</h2>
+          <p class="sub"><strong>$20 covers one student for a full semester</strong> (about four months). Any amount from $1 helps and counts toward a student's $20.</p>
+          <ul class="tiers">
+            <li><b>$20</b>1 student</li>
+            <li><b>$100</b>5 students</li>
+            <li><b>$200</b>10 students</li>
+            <li><b>$500</b>a class of 25</li>
+            <li><b>$1,000</b>50 students</li>
+          </ul>
+          <div class="actions" id="sponsorActions"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="logo" href="index.html">
+        <img src="assets/thoughtlane-mark.svg" alt="Thoughtlane" width="96" height="96" />
+        <span>Thoughtlane</span>
+      </a>
+      <nav class="footer-nav">
+        <a href="index.html#about">About</a>
+        <a href="index.html#products">Products</a>
+        <a href="sales-pitch.html">For schools</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Thoughtlane. All rights reserved.</p>
+      <p>Questions? <a href="mailto:info@thoughtlane.com">info@thoughtlane.com</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/join-config.js"></script>
+  <script>
+  (function () {
+    var cfg = window.THOUGHTLANE_JOIN || {};
+    var site = (cfg.siteUrl || location.origin).replace(/\/$/, "");
+
+    try {
+      var n = sessionStorage.getItem("tl_name");
+      if (n) document.getElementById("hello").textContent = "Thanks, " + n + ". You're in.";
+    } catch (e) {}
+
+    var text =
+      "Have you seen this? A 10th grader who teaches math to 80+ kids built an AI tutor that asks questions instead of giving answers, so students keep thinking. " +
+      "It is the opposite of AI cheating, and it takes two minutes to look at: " + site + "/join.html";
+    document.getElementById("blurb").textContent = text;
+
+    document.getElementById("mailBtn").href =
+      "mailto:?subject=" + encodeURIComponent("AI that makes students think (worth two minutes)") +
+      "&body=" + encodeURIComponent(text);
+
+    document.getElementById("copyBtn").addEventListener("click", function () {
+      var b = this;
+      function done() { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy message"; }, 2000); }
+      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, done); } else { done(); }
+    });
+
+    var box = document.getElementById("sponsorActions");
+    if (cfg.sponsorUrl) {
+      var a = document.createElement("a");
+      a.className = "btn btn-primary"; a.href = cfg.sponsorUrl; a.rel = "noopener";
+      a.textContent = "Sponsor a student";
+      box.appendChild(a);
+    } else {
+      var p = document.createElement("p");
+      p.className = "note";
+      p.textContent = "Sponsorships are opening soon. We will email you the moment they do.";
+      box.appendChild(p);
+    }
+  })();
+  </script>
+</body>
+</html>

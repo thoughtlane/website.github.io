@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="A 10th grader who teaches math to 80+ kids built an AI tutor that asks questions instead of giving answers. Follow the project, send us your AI question, and help get it into classrooms." />
+  <meta property="og:title" content="This is the opposite of AI cheating. Worth two minutes." />
+  <meta property="og:description" content="A student-built AI tutor that asks questions instead of giving answers. Follow along and send us your AI question." />
+  <title>Join Thoughtlane | AI without the brain rot</title>
+  <link rel="icon" href="assets/thoughtlane-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/join.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="logo" href="index.html">
+      <img src="assets/thoughtlane-mark.svg" alt="Thoughtlane" width="112" height="112" />
+      <span>Thoughtlane</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html#about">About</a>
+      <a href="index.html#products">Products</a>
+      <a href="sales-pitch.html">For schools</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="btn btn-primary nav-cta" href="#join">Join</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main class="join-page">
+    <section class="join-hero">
+      <p class="eyebrow">This is the opposite of AI cheating. Worth two minutes.</p>
+      <h1>How do we use AI<br />without the brain rot?</h1>
+      <p class="join-lede">
+        Anjali Rayaprolu is a 10th grader who teaches math to 80+ students. She watched them lean on
+        AI for answers, so she built a tutor that asks questions until they understand. Teachers stay
+        in control, and every answer comes from approved materials, with sources.
+      </p>
+      <p class="join-lede">
+        We are building a community of people who want to follow this, send us their real AI
+        problems, and help get it into classrooms. Students and teachers should not have to pay for
+        it, so supporters can fund access. <strong>$20 covers one student for a full semester.</strong>
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#join">Follow along</a>
+        <a class="btn btn-ghost" href="#flow">See the idea in four steps</a>
+      </div>
+    </section>
+
+    <section class="flow" id="flow" aria-label="How Thoughtlane works in four steps">
+      <div class="join-wrap">
+        <p class="eyebrow">The whole idea</p>
+        <h2>Four steps, fifteen seconds.</h2>
+        <ol class="flow-grid">
+          <li>
+            <span class="step-num">01</span>
+            <h3>The problem</h3>
+            <p>A student pastes a prompt into ChatGPT and gets a polished answer in seconds, and skips the thinking.</p>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3>Today</h3>
+            <p>Teachers police it with detectors and bans, and it costs them hours.</p>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3>Thoughtlane</h3>
+            <p>The student gets a question back, with a source from the teacher's own materials. The teacher reviews AI-drafted feedback.</p>
+          </li>
+          <li>
+            <span class="step-num">04</span>
+            <h3>The payoff</h3>
+            <p>The student reaches the answer on their own, and finishes proud, not just done.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="join-card-section" id="join">
+      <div class="join-wrap narrow">
+        <div class="join-card">
+          <p class="eyebrow">Join us</p>
+          <h2>Follow along and join the weekly talks.</h2>
+          <p class="sub">Takes about a minute. Only the first three questions and the last checkbox are required.</p>
+
+          <form id="signup" novalidate>
+            <div class="hp" aria-hidden="true">
+              <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+
+            <div class="field">
+              <label for="firstName">First name <span class="req">required</span></label>
+              <input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="80" required />
+            </div>
+
+            <div class="field">
+              <label for="email">Email <span class="req">required</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required />
+            </div>
+
+            <div class="field">
+              <label for="role">Which best describes you? <span class="req">required</span></label>
+              <select id="role" name="role" required>
+                <option value="">Choose one</option>
+                <option>Software engineer or tech professional</option>
+                <option>Parent</option>
+                <option>Teacher or tutor</option>
+                <option>School or university leader</option>
+                <option>Executive, investor or advisor</option>
+                <option>Student</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="worry">What worries you most about AI and learning?</label>
+              <textarea id="worry" name="worry" rows="3" maxlength="1000" placeholder="Your answer may become a topic in a weekly talk."></textarea>
+            </div>
+
+            <fieldset class="field">
+              <legend>How would you like to get involved?</legend>
+              <label class="check"><input type="checkbox" name="involvement" value="Hear updates and join the weekly talks" /> Hear updates and join the weekly talks</label>
+              <label class="check"><input type="checkbox" name="involvement" value="Send a question or problem for a talk" /> Send a question or problem for a talk</label>
+              <label class="check"><input type="checkbox" name="involvement" value="Share it with others" /> Share it with others</label>
+              <label class="check"><input type="checkbox" name="involvement" value="Offer advice or an introduction" /> Offer advice or an introduction</label>
+              <label class="check"><input type="checkbox" name="involvement" value="Sponsor a student" /> Sponsor a student</label>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend>Anyone you think might be interested, or we should introduce Thoughtlane to? <span class="opt">optional</span></legend>
+              <label for="refName" class="small">Their name</label>
+              <input id="refName" name="refName" type="text" maxlength="120" />
+              <label for="refContact" class="small">Their email or LinkedIn profile</label>
+              <input id="refContact" name="refContact" type="text" maxlength="250" placeholder="name@example.com or linkedin.com/in/..." />
+              <label class="check"><input type="checkbox" name="refMention" value="yes" /> It is fine to mention that you suggested them.</label>
+              <p class="note">We send one personal introduction and nothing more unless they choose to sign up.</p>
+            </fieldset>
+
+            <div class="field">
+              <label for="source">Where did you hear about this?</label>
+              <select id="source" name="source">
+                <option value="">Choose one</option>
+                <option>Anjali</option>
+                <option>Ashwin</option>
+                <option>Frank</option>
+                <option>LinkedIn</option>
+                <option>A friend forwarded it</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <label class="check consent"><input type="checkbox" name="consent" value="yes" required /> Yes, email me updates about Thoughtlane. I can unsubscribe at any time. <span class="req">required</span></label>
+
+            <input type="hidden" name="ref" id="refParam" />
+            <button type="submit" class="btn btn-primary" id="submitBtn">Count me in</button>
+            <p class="error" id="formError" role="alert" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="logo" href="index.html">
+        <img src="assets/thoughtlane-mark.svg" alt="Thoughtlane" width="96" height="96" />
+        <span>Thoughtlane</span>
+      </a>
+      <nav class="footer-nav">
+        <a href="index.html#about">About</a>
+        <a href="index.html#products">Products</a>
+        <a href="sales-pitch.html">For schools</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Thoughtlane. All rights reserved.</p>
+      <p>Questions? <a href="mailto:info@thoughtlane.com">info@thoughtlane.com</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/join-config.js"></script>
+  <script src="js/join.js"></script>
+</body>
+</html>
