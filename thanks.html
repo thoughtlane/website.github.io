@@ -98,13 +98,32 @@
       if (n) document.getElementById("hello").textContent = "Thanks, " + n + ". You're in.";
     } catch (e) {}
 
-    var text =
-      "Have you seen this? A 10th grader who teaches math to 80+ kids built an AI tutor that asks questions instead of giving answers, so students keep thinking. " +
-      "It is the opposite of AI cheating, and it takes two minutes to look at: " + site + "/join.html";
+      var text = [
+      "Hi [name],",
+      "",
+      "I came across something I think you'll find interesting.",
+      "",
+      "Anjali Rayaprolu is a 10th grader who teaches math to 80+ students. She noticed many of them were using AI to get answers instead of working through the problem, so she built Thoughtlane: an AI tutor that asks questions instead of giving answers.",
+      "",
+      "What makes it different:",
+      "- It guides students step by step, so they do the thinking",
+      "- Every answer comes from the teacher's own materials, with sources",
+      "- Teachers stay in control of what students see and what counts as a mark",
+      "",
+      "Students and teachers shouldn't have to pay for it, so supporters can sponsor access. $20 covers one student for a full semester.",
+      "",
+      "If it speaks to you, you can follow along and send in your own questions about AI and learning here (it takes about a minute):",
+      site + "/join.html",
+      "",
+      "And if someone comes to mind who'd care about this, please pass it on.",
+      "",
+      "Thanks,",
+      "[your name]"
+    ].join("\n");
     document.getElementById("blurb").textContent = text;
 
     document.getElementById("mailBtn").href =
-      "mailto:?subject=" + encodeURIComponent("AI that makes students think (worth two minutes)") +
+      "mailto:?subject=" + encodeURIComponent("Worth two minutes: AI that makes students think") +
       "&body=" + encodeURIComponent(text);
 
     document.getElementById("copyBtn").addEventListener("click", function () {
