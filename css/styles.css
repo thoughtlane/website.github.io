@@ -985,6 +985,20 @@ ul {
   color: var(--gray);
 }
 
+.footer-legal {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.footer-legal a {
+  color: var(--silver);
+  transition: color 0.2s ease;
+}
+
+.footer-legal a:hover {
+  color: var(--lime);
+}
+
 /* Product page */
 .product-page {
   padding: calc(var(--header-h) + 3rem) 0 5rem;
