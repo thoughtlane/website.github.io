@@ -12,7 +12,7 @@
       "",
       "I came across something I think you'll find interesting.",
       "",
-      "Anjali Rayaprolu is a 10th grader who teaches math to 80+ students. She noticed many of them were using AI to get answers instead of working through the problem, so she built Thoughtlane: an AI tutor that asks questions instead of giving answers.",
+      "Many students use AI to get answers instead of working through the problem. Thoughtlane is an AI tutor that asks questions instead of giving answers.",
       "",
       "What makes it different:",
       "- It guides students step by step, so they do the thinking",
