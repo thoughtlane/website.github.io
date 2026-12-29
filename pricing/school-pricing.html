@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School pricing | Thoughtlane</title>
+<meta name="description" content="Estimate the yearly price for your school, and start with a free six-week pilot in one class.">
+<meta property="og:title" content="School pricing | Thoughtlane">
+<meta property="og:description" content="Estimate the yearly price for your school, and start with a free six-week pilot in one class.">
+<link rel="icon" href="../assets/thoughtlane-mark-lite.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/pricing.css">
+</head>
+<body data-hue="blue">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+<a class="logo" href="../index.html"><img src="../assets/thoughtlane-mark-lite.svg" alt="" width="46" height="46">Thoughtlane</a>
+<button class="btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<details id="products"><summary>Products</summary><div class="drop"><div><b>Learning</b><a href="../products/wonderloop/index.html"><span class="ic sun " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 18h5c9 0 11-12 5-12s-4 12 5 12h5"/></svg></span><span>Wonderloop</span><small>Games and lessons, age 2 to grade 12</small></a><a href="../products/mathwise/index.html"><span class="ic blue " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></span><span>Mathwise</span><small>Math help that checks each step</small></a><a href="../products/adaptillo/index.html"><span class="ic teal " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v14M3 5h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5v13h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3H3z"/></svg></span><span>Adaptillo</span><small>A tutor for other subjects</small></a></div><div><b>Business</b><a href="../products/docket/index.html"><span class="ic ink " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4"/></svg></span><span>Docket</span><small>Controlled documents and standards</small></a><a href="../products/prospector/index.html"><span class="ic rose " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></span><span>Prospector</span><small>Sales emails you approve first</small></a></div></div></details>
+<a href="../for-schools.html">For schools</a>
+<a href="../pricing/index.html" aria-current="page">Pricing</a>
+<a href="../index.html#about">About</a>
+<a class="btn main" href="../index.html#contact">Contact us</a>
+</nav></div></header>
+<main id="main">
+<div class="px" style="display:contents">
+<section class="hero"><nav class="tabs" aria-label="Pricing"><a href="index.html">Overview</a><a href="family-pricing.html">Families</a><a href="school-pricing.html" aria-current="page">Schools</a><a href="tutoring-centre-pricing.html">Tutors and centres</a></nav><h1>Guided practice for every student</h1><p class="lead">From $3.40 per student a year for schools. Start with a free six-week pilot in one class.</p>
+<div class="calc"><div class="fields"><h2 >Estimate your price</h2><p style="color:var(--soft)">Add a group for each set of students who need different products.</p><div id="groups"></div><button id="add" type="button">Add a group</button></div>
+<div class="out" aria-live="polite"><h3>Your yearly estimate</h3><ul id="lines"></ul><div class="tot" id="tot"></div><p id="per"></p><p id="lev"></p><p>Excludes taxes that apply in your region.</p><button id="copy" type="button">Copy this estimate</button><p id="msg" role="status" style="margin:10px 0 0"></p></div></div></section>
+<section class="panel"><h2>What students use</h2><div class="pics">
+<figure><img loading="lazy" src="../assets/img/wonderloop-physics.webp" alt="Wonderloop physics games such as ramp and roll and seesaw balance"><h3>Wonderloop</h3><p>Ages 2 to grade 12, best for elementary. Over 2,400 games and lessons across math, science, words and the world, including 605 animated lessons.</p></figure>
+<figure><img loading="lazy" src="../assets/img/mathwise-hint.webp" alt="Mathwise workspace with a hint for the student's own line of work"><h3>Mathwise</h3><p>Grade 5 and up. Students work through math problems with each step checked, plus interactive tutorials from algebra to calculus.</p></figure>
+<figure><img loading="lazy" src="../assets/img/adaptillo-practice.webp" alt="Adaptillo practice page with retrieval practice, spaced repetition and interleaving"><h3>Adaptillo</h3><p>Grade 5 and up. Practice for other school subjects, with 10 question types made from the teacher's own materials.</p></figure></div>
+<p style="margin-top:20px">The coach gives hints and asks questions instead of handing over the answer. Teachers can also print practice sheets for students who work on paper.</p></section>
+<section class="panel"><h2>Prices for one school year</h2><p>The price per student falls as you grow. Your level is based on your total number of students across all products and schools.</p>
+<div class="scroll"><table><thead><tr><th class="name">Product</th><th>One class,<br>up to 30</th><th>100–499<br>students, each</th><th>500–999,<br>each</th><th>1,000–4,999,<br>each</th><th>5,000+,<br>each</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p style="margin-top:16px">Under 100 students in total, buy one class licence for each group of 30. If the next level would cost less in total, you pay that instead. Homeschool groups, libraries and after-school programs can also use the class licence.</p>
+<p>Teacher accounts, tutorials, games and step checking are included. AI coaching includes 15 messages per student a month, shared across the school. You can add 15 more a month for $3 per student a year.</p></section>
+<section class="panel tint"><h2>Start with a free six-week pilot</h2><ol class="steps"><li><b>Before week 1</b>Choose one class of up to 30 students, one product and one goal.</li><li><b>Week 1</b>Students take a short check, and we show the teacher how everything works.</li><li><b>Weeks 2–5</b>Students practise two or three times a week.</li><li><b>Week 6</b>Students take a second check. We review the results together and you decide.</li></ol><p>The pilot ends on its own unless you choose a plan.</p></section>
+<section class="panel"><div class="two"><div><h2>To agree before accounts open</h2><ul><li>A student data agreement: what we collect, where it is stored and when it is deleted</li><li>Who gives permission for students under 13</li><li>How accounts are created and who can see student work</li><li>Any accessibility or security review your school requires</li></ul></div><div><h2>Terms</h2><ul><li>Prices are in US dollars and cover one school year.</li><li>Prices exclude taxes. Any sales tax, GST, HST, VAT or similar tax that applies in your region is added to your invoice, unless your school is exempt.</li><li>Schools can pay by invoice.</li><li>Increases at renewal are limited to 5%, with at least 60 days' notice.</li><li>Licences are for the school's own students and staff.</li><li>Prices assume fair use: normal learning and teaching by real students and staff. We monitor for automated use, such as bots, scripts or bulk downloading, and will slow down or block it. <a href="../fair-use-policy.html" style="color:inherit">Read our fair use policy</a>.</li></ul></div></div></section>
+<section class="panel tint soft small"><p><b>To start,</b> copy your estimate and send it to <a href="mailto:info@thoughtlane.com">info@thoughtlane.com</a> with your grades and preferred start date.</p></section>
+</div>
+</main>
+<footer class="foot">
+<div class="cols"><div><a class="logo" href="../index.html"><img src="../assets/thoughtlane-mark-lite.svg" alt="" width="46" height="46">Thoughtlane</a><p>Learning apps for students, and document and sales tools for companies.</p></div>
+<div><b>Learning</b><a href="../products/wonderloop/index.html">Wonderloop</a><a href="../products/mathwise/index.html">Mathwise</a><a href="../products/adaptillo/index.html">Adaptillo</a></div><div><b>Business</b><a href="../products/docket/index.html">Docket</a><a href="../products/prospector/index.html">Prospector</a></div>
+<div><b>Explore</b><a href="../for-schools.html">For schools</a><a href="../pricing/index.html">Pricing</a><a href="../guides/index.html">Guides</a><a href="../join.html">Join the community</a><a href="../index.html#contact">Contact</a></div>
+<div><b>Policies</b><a href="../privacy.html">Privacy</a><a href="../fair-use-policy.html">Fair use</a><a href="../terms.html">Terms</a><a href="../accessibility.html">Accessibility</a></div></div>
+<div class="end"><span>© <span id="year">2026</span> Thoughtlane. All rights reserved.</span><a href="mailto:info@thoughtlane.com">info@thoughtlane.com</a></div>
+</footer>
+<script src="../js/site.js"></script>
+<script src="../js/school-pricing.js"></script>
+</body>
+</html>

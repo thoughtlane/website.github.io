@@ -1,0 +1,28 @@
+{const KEY='centre-v1';
+// Edit prices here: [monthly, yearly]
+const TUTOR=[19.99,192],CENTRE=[59,567],WL=[2,20],PACK=[10,120],LOGIN=[[100,3.49,34],[25,3.99,39],[1,4.49,44]],SHEETS=[100,500];
+const $=i=>document.getElementById(i),c=n=>Math.round(n*100);
+const usd=n=>'$'+(n%100?(n/100).toLocaleString('en-US',{minimumFractionDigits:2}):(n/100).toLocaleString('en-US'));
+const int=(v,a,b)=>Math.min(b,Math.max(a,Math.round(+v)||0));
+let quote='';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(quote);$('msg').textContent='Estimate copied. Paste it into your email to us.'}catch{$('msg').textContent=quote}};
+function boot(ok,draw){const go=d=>{let o=d;if(!ok(o))try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(ok(o))s=o;draw()};go()}
+
+const F=[['st','Staff at each location',1,5],['lo','Locations',1,50],['sh','New sheets a month, in total',0,50000],['ln','Mathwise + Adaptillo student logins',0,5000],['wl','Wonderloop student logins',0,5000]];
+let s={b:0,st:4,lo:1,sh:500,ln:50,wl:0};
+$('fields').innerHTML=F.map(f=>`<div class="set" style="justify-content:space-between;margin-bottom:12px"><label for="${f[0]}">${f[1]}</label><input type="number" id="${f[0]}" min="${f[2]}" max="${f[3]}"></div>`).join('');
+function out(){const b=s.b,u=b?'a year':'a month',lt=LOGIN.find(l=>s.ln>=l[0]);
+ const mk=(n,p,q,inc)=>{const x=Math.max(0,Math.ceil((s.sh-inc*q)/100)),l=[[q>1?`${n} plan × ${q}`:`${n} plan`,c(p[b])*q]];if(x)l.push([`${x*100} more sheets a month`,x*c(PACK[b])]);return l};
+ const sum=l=>l.reduce((t,x)=>t+x[1],0);let l=mk('Centre',CENTRE,s.lo,SHEETS[1]),n='Centre plan';
+ if(s.st===1&&s.lo===1){const t=mk('Tutor',TUTOR,1,SHEETS[0]);if(sum(t)<=sum(l)){l=t;n='Tutor plan'}}
+ if(lt)l.push([`${s.ln} Mathwise + Adaptillo logins`,s.ln*c(lt[b+1])]);if(s.wl)l.push([`${s.wl} Wonderloop logins`,s.wl*c(WL[b])]);
+ const v=sum(l);$('plan').textContent='Best fit: '+n;$('lines').innerHTML=l.map(x=>`<li><span>${x[0]}</span><b>${usd(x[1])}</b></li>`).join('');$('tot').innerHTML=`${usd(v)} <small>${u}</small>`;
+ $('per').textContent=s.ln?`Works out at ${usd(Math.round(v/s.ln/(b?12:1)))} a month for each student with a Mathwise + Adaptillo login.`:'One price, however many students you print for.';
+ $('bm').setAttribute('aria-pressed',!b);$('by').setAttribute('aria-pressed',!!b);$('msg').textContent='';quote='Tutoring centre estimate: '+l.map(x=>`${x[0]}, ${usd(x[1])}`).join('; ')+`. Total ${usd(v)} ${u}, excluding applicable local taxes.`;save()}
+function draw(){F.forEach(f=>$(f[0]).value=s[f[0]]);out()}
+F.forEach(f=>{const e=$(f[0]);e.oninput=()=>{s[f[0]]=int(e.value,f[2],f[3]);out()};e.onchange=()=>e.value=s[f[0]]});
+$('bm').onclick=()=>{s.b=0;out()};$('by').onclick=()=>{s.b=1;out()};
+$('tb').innerHTML=[['Tutor: 1 staff account, 100 new sheets a month',TUTOR],['Centre: up to 5 staff accounts, 500 new sheets a month',CENTRE],['Mathwise + Adaptillo login, 1–24 students, each',LOGIN[2].slice(1)],['Mathwise + Adaptillo login, 25–99 students, each',LOGIN[1].slice(1)],['Mathwise + Adaptillo login, 100+ students, each',LOGIN[0].slice(1)],['Wonderloop login, each',WL],['100 more sheets a month',PACK]].map(r=>`<tr><td style="white-space:normal">${r[0]}</td>${r[1].map(v=>`<td>${usd(c(v))}</td>`).join('')}</tr>`).join('');
+boot(d=>d&&F.every(f=>Number.isFinite(d[f[0]])&&d[f[0]]>=f[2]&&d[f[0]]<=f[3])&&(d.b===0||d.b===1),draw);
+}

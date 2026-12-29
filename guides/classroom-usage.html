@@ -1,282 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Day-to-day guide for teachers and students using Thoughtlane: Mathwise, the school library, and Adaptive Classroom." />
-  <title>Classroom usage guide | Thoughtlane</title>
-  <link rel="icon" href="../assets/thoughtlane-mark.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --ink: #0b2e2b;
-      --ink-soft: #1a4541;
-      --text: #1c2f2c;
-      --muted: #4a635f;
-      --paper: #f4f7f5;
-      --card: #ffffff;
-      --line: #d5e0dc;
-      --accent: #8fbf2e;
-      --accent-soft: #e8f2c8;
-      --olive: #3d5c2e;
-      --warn: #8a5a10;
-      --warn-bg: #fff6e5;
-      --max: 52rem;
-      --side: 14rem;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-    body {
-      margin: 0;
-      font-family: "Outfit", "Segoe UI", sans-serif;
-      color: var(--text);
-      background: var(--paper);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--olive); }
-    a:hover { color: var(--ink); }
-    .top {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.85rem clamp(1rem, 3vw, 2rem);
-      background: rgba(244, 247, 245, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 650;
-      letter-spacing: -0.02em;
-    }
-    .brand-dot {
-      width: 0.7rem;
-      height: 0.7rem;
-      border-radius: 50%;
-      background: #b8e05a;
-      box-shadow: 0 0 0 4px rgba(184, 224, 90, 0.25);
-    }
-    .top-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem 1.1rem;
-      font-size: 0.9rem;
-    }
-    .top-nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
-    .top-nav a:hover { color: var(--ink); }
-    .layout {
-      display: grid;
-      grid-template-columns: var(--side) minmax(0, 1fr);
-      gap: 2rem;
-      max-width: calc(var(--max) + var(--side) + 4rem);
-      margin: 0 auto;
-      padding: 1.5rem clamp(1rem, 3vw, 2rem) 4rem;
-    }
-    .toc {
-      position: sticky;
-      top: 4.5rem;
-      align-self: start;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .toc strong {
-      display: block;
-      margin-bottom: 0.6rem;
-      color: var(--ink-soft);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .toc a {
-      display: block;
-      padding: 0.28rem 0;
-      text-decoration: none;
-      color: var(--muted);
-      border-left: 2px solid transparent;
-      padding-left: 0.65rem;
-    }
-    .toc a:hover { color: var(--ink); border-left-color: var(--accent); }
-    .doc { max-width: var(--max); }
-    .kicker {
-      margin: 0 0 0.4rem;
-      font-size: 0.75rem;
-      font-weight: 650;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--olive);
-    }
-    h1 {
-      margin: 0 0 0.75rem;
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(2rem, 4.5vw, 2.75rem);
-      font-weight: 650;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      color: var(--ink);
-    }
-    .lede {
-      margin: 0 0 1.75rem;
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 40rem;
-    }
-    h2 {
-      margin: 2.75rem 0 0.85rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--line);
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.55rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-    h2:first-of-type { border-top: 0; padding-top: 0; }
-    h3 {
-      margin: 1.6rem 0 0.45rem;
-      font-size: 1.08rem;
-      font-weight: 650;
-      color: var(--ink-soft);
-    }
-    h4 {
-      margin: 1.15rem 0 0.35rem;
-      font-size: 0.95rem;
-      font-weight: 650;
-      color: var(--text);
-    }
-    p { margin: 0 0 0.9rem; }
-    ul, ol { margin: 0 0 1.1rem; padding-left: 1.25rem; }
-    li { margin-bottom: 0.4rem; color: var(--muted); }
-    li strong { color: var(--text); }
-    .callout {
-      margin: 1.25rem 0;
-      padding: 0.9rem 1rem;
-      background: var(--accent-soft);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 10px 10px 0;
-      font-size: 0.95rem;
-    }
-    .callout.warn {
-      background: var(--warn-bg);
-      border-left-color: #e0a84a;
-      color: var(--warn);
-    }
-    .callout p:last-child { margin-bottom: 0; }
-    .role-tag {
-      display: inline-block;
-      margin: 0 0.25rem 0.25rem 0;
-      padding: 0.15rem 0.5rem;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--ink-soft);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 0 0 1.25rem;
-      font-size: 0.92rem;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    th, td {
-      text-align: left;
-      padding: 0.65rem 0.75rem;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-    th {
-      background: #eaf0ed;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-    tr:last-child td { border-bottom: 0; }
-    td { color: var(--muted); }
-    td strong { color: var(--text); }
-    .foot {
-      margin-top: 3rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--line);
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .foot nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin-top: 0.75rem; }
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-      .toc { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.15rem 1rem; margin-bottom: 0.5rem; }
-      .toc strong { grid-column: 1 / -1; }
-    }
-    @media (max-width: 560px) {
-      .top-nav { display: none; }
-      .toc { grid-template-columns: 1fr; }
-    }
-    @media print {
-      .top, .toc { display: none; }
-      .layout { display: block; max-width: none; }
-      body { background: #fff; }
-      h2 { break-before: page; }
-      h2:first-of-type { break-before: auto; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom guide | Thoughtlane</title>
+<meta name="description" content="Day-to-day use of Thoughtlane for teachers, students and school administrators.">
+<meta property="og:title" content="Classroom guide | Thoughtlane">
+<meta property="og:description" content="Day-to-day use of Thoughtlane for teachers, students and school administrators.">
+<link rel="icon" href="../assets/thoughtlane-mark-lite.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
 </head>
-<body>
-  <header class="top">
-    <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>Thoughtlane</a>
-    <nav class="top-nav" aria-label="Guide">
-      <a href="#start-here">Start here</a>
-      <a href="#teachers">Teachers</a>
-      <a href="#students">Students</a>
-      <a href="#mathwise">Mathwise</a>
-      <a href="#knowledge-hub">School library</a>
-      <a href="#socratic">Adaptive Classroom</a>
-      <a href="#trouble">Troubleshooting</a>
-    </nav>
-  </header>
-
-  <div class="layout">
-    <nav class="toc" aria-label="On this page">
-      <strong>On this page</strong>
-      <a href="#start-here">Start here</a>
-      <a href="#who-sees-what">Who sees what</a>
-      <a href="#portal">Home portal</a>
-      <a href="#admin-once">One-time school setup</a>
-      <a href="#teachers">For teachers</a>
-      <a href="#students">For students</a>
-      <a href="#mathwise">Mathwise in depth</a>
-      <a href="#knowledge-hub">School library in depth</a>
-      <a href="#socratic">Adaptive Classroom in depth</a>
-      <a href="#drives">School drives</a>
-      <a href="#announcements">Announcements</a>
-      <a href="#help">Help button</a>
-      <a href="#cheat">Cheat sheet</a>
-      <a href="#trouble">If something breaks</a>
-    </nav>
-
-    <main class="doc" id="main">
-      <p class="kicker">Schools</p>
-      <h1>Classroom usage guide</h1>
-      <p class="lede">
+<body data-hue="violet">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+<a class="logo" href="../index.html"><img src="../assets/thoughtlane-mark-lite.svg" alt="" width="46" height="46">Thoughtlane</a>
+<button class="btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<details id="products"><summary>Products</summary><div class="drop"><div><b>Learning</b><a href="../products/wonderloop/index.html"><span class="ic sun " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 18h5c9 0 11-12 5-12s-4 12 5 12h5"/></svg></span><span>Wonderloop</span><small>Games and lessons, age 2 to grade 12</small></a><a href="../products/mathwise/index.html"><span class="ic blue " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></span><span>Mathwise</span><small>Math help that checks each step</small></a><a href="../products/adaptillo/index.html"><span class="ic teal " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v14M3 5h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5v13h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3H3z"/></svg></span><span>Adaptillo</span><small>A tutor for other subjects</small></a></div><div><b>Business</b><a href="../products/docket/index.html"><span class="ic ink " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4"/></svg></span><span>Docket</span><small>Controlled documents and standards</small></a><a href="../products/prospector/index.html"><span class="ic rose " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></span><span>Prospector</span><small>Sales emails you approve first</small></a></div></div></details>
+<a href="../for-schools.html">For schools</a>
+<a href="../pricing/index.html">Pricing</a>
+<a href="../index.html#about">About</a>
+<a class="btn main" href="../index.html#contact">Contact us</a>
+</nav></div></header>
+<main id="main">
+<section class="hero"><h1>Classroom guide</h1><p class="lead" style="margin-inline:auto">
         Day-to-day use for teachers and students. Help stays on the worksheet, reading, or lesson
         this class was assigned. Teachers see suggested scores first. Students can say they are stuck
         on the question they are on. While a mark waits, they see that a teacher will look before a
         score appears. It is not a public chatbot, and it is not a second gradebook.
-      </p>
+      </p></section><section class="panel"><div class="legal"><nav aria-label="Contents"><ul><li><a href="#start-here">Start here</a></li><li><a href="#who-sees-what">Who sees what</a></li><li><a href="#portal">Home portal</a></li><li><a href="#admin-once">One-time school setup (someone has to do this first)</a></li><li><a href="#teachers">For teachers (the loops that matter)</a></li><li><a href="#students">For students</a></li><li><a href="#mathwise">Mathwise in depth</a></li><li><a href="#knowledge-hub">School library in depth</a></li><li><a href="#socratic">Adaptillo in depth</a></li><li><a href="#drives">School drives</a></li><li><a href="#announcements">Announcements</a></li><li><a href="#help">Help, accessibility, and feedback</a></li><li><a href="#cheat">Cheat sheet</a></li><li><a href="#trouble">If something breaks</a></li></ul></nav><div class="prose"><p class="callout">Adaptillo was previously called Adaptive Classroom. You may still see the old name inside the app.</p>
+      
+      
+      
       <p>
         If you are setting up the stack, OIDC, or backups, that lives in the ops docs. This page
         assumes you can already open the school portal and land inside an app.
@@ -290,7 +46,7 @@
       <ul>
         <li><strong>Mathwise</strong> for worksheets, step-by-step solutions, and guided practice.</li>
         <li><strong>School library</strong> for cited search, reading, and courses.</li>
-        <li><strong>Adaptive Classroom</strong> for lessons where students write answers in their own words, with weekly review.</li>
+        <li><strong>Adaptillo</strong> for lessons where students write answers in their own words, with weekly review.</li>
       </ul>
       <p>
         Classes and sections are shared. When a teacher assigns work to “Period 3,” that same
@@ -311,7 +67,7 @@
         What you see depends on your role. Schools map emails to roles like student, teacher,
         or admin. If a tab is missing, it is almost always permissions, not a bug.
       </p>
-      <table>
+      <div class="scroll"><table>
         <thead>
           <tr><th>Role</th><th>Typical access</th></tr>
         </thead>
@@ -329,7 +85,7 @@
             <td>Users, roles, Classes, External drives, Announcements, and usually Analytics.</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p>
         <span class="role-tag">Teachers</span>
         <span class="role-tag">Students</span>
@@ -388,10 +144,10 @@
       <h2 id="teachers">For teachers (the loops that matter)</h2>
       <p>
         Most weeks you will do one of three things: assign math practice, assign library work,
-        or publish an Adaptive Classroom lesson. You do not need every product every week.
+        or publish an Adaptillo lesson. You do not need every product every week.
       </p>
       <p>
-        Mid-week, open <strong>Adaptive Classroom → Weekly review</strong> to see who has not finished
+        Mid-week, open <strong>Adaptillo → Weekly review</strong> to see who has not finished
         or who tapped I’m stuck. Open the answer, leave a short note, release or send it back.
         Principals use <strong>Staff meeting</strong> for simple counts (work assigned, stuck students,
         marks waiting) — not a risk score. There is no parent login.
@@ -418,15 +174,15 @@
       <h3>Assign a class quiz or lesson</h3>
       <ol>
         <li>The school library is self-study chat only. Do not generate a quiz there.</li>
-        <li>Open <strong>Adaptive Classroom → Files</strong> and upload the class file.</li>
+        <li>Open <strong>Adaptillo → Files</strong> and upload the class file.</li>
         <li>From that file, use <strong>Make a lesson</strong>, <strong>Multiple choice</strong>, or <strong>Fill-in</strong>, then <strong>Assign to section</strong>.</li>
-        <li>Students open the assigned lesson in Adaptive Classroom and answer there.</li>
+        <li>Students open the assigned lesson in Adaptillo and answer there.</li>
       </ol>
 
-      <h3>Publish an Adaptive Classroom lesson</h3>
+      <h3>Publish an Adaptillo lesson</h3>
       <ol>
         <li>On <strong>Courses</strong>, import or open the course catalog. If you import, wait for the job to finish, then <strong>save only the courses you want</strong>. You do not have to keep every extracted line.</li>
-        <li>Upload the class file in <strong>Adaptive Classroom → Files</strong>. Make a lesson, multiple choice, or fill-in, then assign the section. The school library is only for chatting with a file.</li>
+        <li>Upload the class file in <strong>Adaptillo → Files</strong>. Make a lesson, multiple choice, or fill-in, then assign the section. The school library is only for chatting with a file.</li>
         <li>Review the plan on <strong>Lesson</strong>, then publish.</li>
         <li>Assign the lesson on <strong>Assignments</strong> to a class section by name. Enrolled students can open it.</li>
         <li>Release scores when students finish. Suggested marks wait unless your school turns on automated marking. Keyed sets can be released together when you are ready.</li>
@@ -439,7 +195,7 @@
       <h3>Learning paths (optional)</h3>
       <p>
         In the school library, create a path such as <strong>Grade 9 Algebra — Linear equations unit</strong>:
-        Hub reading → Mathwise worksheet → Adaptive Classroom lesson. Pick each step by name.
+        Hub reading → Mathwise worksheet → Adaptillo lesson. Pick each step by name.
         Teachers can click <strong>Assign path to class</strong> to push every step into the student inbox for Period 1 / Period 2 in one action.
       </p>
 
@@ -454,8 +210,8 @@
         <li><strong>Portal home</strong> — Continue / Due this week for the next thing (for example Week 3 Linear equations).</li>
         <li><strong>Mathwise → My assignments</strong> for Cognitive practice and other inbox items.</li>
         <li><strong>School library → My assignments</strong> for courses and quizzes assigned to you.</li>
-        <li><strong>Adaptive Classroom → Assignments</strong> for a mixed inbox (math, Hub, lessons).</li>
-        <li><strong>Adaptive Classroom → Lessons</strong> for lesson work your teacher published.</li>
+        <li><strong>Adaptillo → Assignments</strong> for a mixed inbox (math, Hub, lessons).</li>
+        <li><strong>Adaptillo → Lessons</strong> for lesson work your teacher published.</li>
       </ul>
       <p>
         If the same assignment shows up in more than one place, that is normal. The shared inbox
@@ -483,7 +239,7 @@
         <li>Watch attempt limits and due dates. If you are locked out, talk to your teacher; the software will not invent extra attempts.</li>
       </ol>
 
-      <h3>Adaptive Classroom lessons</h3>
+      <h3>Adaptillo lessons</h3>
       <ol>
         <li>Read the concept material for the level.</li>
         <li>Answer in your own words. Paste is discouraged on purpose.</li>
@@ -501,7 +257,7 @@
       <h2 id="mathwise">Mathwise in depth</h2>
 
       <h3>Tabs you will actually use</h3>
-      <table>
+      <div class="scroll"><table>
         <thead>
           <tr><th>Tab</th><th>What it is for</th></tr>
         </thead>
@@ -513,7 +269,7 @@
           <tr><td><strong>My assignments</strong></td><td>Student inbox.</td></tr>
           <tr><td><strong>Assign to class</strong></td><td>Teacher: send practice to a section and watch progress.</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h3>Upload and extract</h3>
       <p>
@@ -551,7 +307,7 @@
       <h2 id="knowledge-hub">School library in depth</h2>
 
       <h3>Tabs</h3>
-      <table>
+      <div class="scroll"><table>
         <thead>
           <tr><th>Tab</th><th>What it is for</th></tr>
         </thead>
@@ -561,15 +317,15 @@
           <tr><td><strong>Search</strong></td><td>Ask questions; answers come with sources.</td></tr>
           <tr><td><strong>Settings</strong></td><td>Search/index options, skills, tags, study-insights opt-in.</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h3>Teacher workflow that usually works</h3>
       <ol>
         <li>Upload a reading under Documents. The row says Waiting, then Reading, Splitting into chunks, and Saving. Chat or search only after it says <strong>Ready to search</strong>. You can leave the page.</li>
-        <li>Class lessons, multiple choice, and fill-in are in Adaptive Classroom, not on this page.</li>
+        <li>Class lessons, multiple choice, and fill-in are in Adaptillo, not on this page.</li>
       </ol>
       <p>
-        The school library does not generate class quizzes. Review those in Adaptive Classroom before students see them.
+        The school library does not generate class quizzes. Review those in Adaptillo before students see them.
       </p>
 
       <h3>Search tips</h3>
@@ -579,7 +335,7 @@
         <li>If Search is empty or nonsense, the row may still say Waiting, Reading, or Saving. It is not searchable until Ready to search.</li>
       </ul>
 
-      <h2 id="socratic">Adaptive Classroom in depth</h2>
+      <h2 id="socratic">Adaptillo in depth</h2>
 
       <h3>Teacher side</h3>
       <p>
@@ -588,7 +344,7 @@
       </p>
       <ul>
         <li><strong>Courses</strong>: import catalogs carefully. Save selected courses. Reopen drafts if you left mid-import.</li>
-        <li><strong>Class files</strong>: Adaptive Classroom → Files. Lesson, multiple choice, fill-in, then assign. The school library is chat only.</li>
+        <li><strong>Class files</strong>: Adaptillo → Files. Lesson, multiple choice, fill-in, then assign. The school library is chat only.</li>
         <li><strong>Lesson plan</strong>: edit levels and questions before students see them.</li>
         <li><strong>Who it’s for</strong>: optional. Assigning a section is enough for most classes.</li>
         <li><strong>Dashboard</strong>: pending scores. Release one, or release a keyed set in one action. Students do not see the mark until then.</li>
@@ -610,7 +366,7 @@
       <p>
         Admins register connectors (Google Drive, OneDrive, S3, and similar) under Administration.
         Teachers then use <strong>Open from drive</strong> inside Mathwise, the school library, or
-        Adaptive Classroom. The product keeps a reference and fetches the file when it needs to
+        Adaptillo. The product keeps a reference and fetches the file when it needs to
         process it. This is not a live shared disk between products, and it is not “copy everything
         into the school library forever.”
       </p>
@@ -637,25 +393,25 @@
       </ul>
 
       <h2 id="cheat">Cheat sheet</h2>
-      <table>
+      <div class="scroll"><table>
         <thead>
           <tr><th>I want to…</th><th>Go here</th></tr>
         </thead>
         <tbody>
           <tr><td>Store or reopen a worksheet</td><td>Mathwise → File Manager</td></tr>
           <tr><td>Send Cognitive practice or a generated sheet to a class</td><td>Mathwise → Assign to class, or Generated questions → Assign to section</td></tr>
-          <tr><td>Assign a lesson, multiple choice, or fill-in to a section</td><td>Adaptive Classroom → Files → Assign to section</td></tr>
+          <tr><td>Assign a lesson, multiple choice, or fill-in to a section</td><td>Adaptillo → Files → Assign to section</td></tr>
           <tr><td>See my math practice</td><td>Mathwise → My assignments</td></tr>
           <tr><td>Chat with a file</td><td>School library → Files</td></tr>
-          <tr><td>Sync classes into Adaptive Classroom</td><td>Adaptive Classroom → Grades → Sync from Management</td></tr>
-          <tr><td>Import / curate the course catalog</td><td>Adaptive Classroom → Courses → Import → Save selected</td></tr>
-          <tr><td>See mixed homework</td><td>Adaptive Classroom → Assignments</td></tr>
+          <tr><td>Sync classes into Adaptillo</td><td>Adaptillo → Grades → Sync from Management</td></tr>
+          <tr><td>Import / curate the course catalog</td><td>Adaptillo → Courses → Import → Save selected</td></tr>
+          <tr><td>See mixed homework</td><td>Adaptillo → Assignments</td></tr>
           <tr><td>Post a school notice (all or Grade 9 / Period 1)</td><td>Administration → Announcements</td></tr>
-          <tr><td>See who is stuck; release or send back</td><td>Adaptive Classroom → Weekly review</td></tr>
+          <tr><td>See who is stuck; release or send back</td><td>Adaptillo → Weekly review</td></tr>
           <tr><td>Staff meeting counts (assigned / stuck / waiting)</td><td>Administration → Staff meeting</td></tr>
           <tr><td>Tell the teacher you are stuck on this question (not your history)</td><td>I’m stuck, on the question or on your classwork card</td></tr>
-          <tr><td>Weekly digests (optional)</td><td>Adaptive Classroom → Weekly review</td></tr>
-          <tr><td>See Hub + Mathwise + Adaptive Classroom status for a section</td><td>Administration → Progress board</td></tr>
+          <tr><td>Weekly digests (optional)</td><td>Adaptillo → Weekly review</td></tr>
+          <tr><td>See Hub + Mathwise + Adaptillo status for a section</td><td>Administration → Progress board</td></tr>
           <tr><td>Printable deadlines calendar / list</td><td>Portal → Class calendar, or Administration → Calendar</td></tr>
           <tr><td>Add or edit a school / grade / section calendar event</td><td>Class calendar → Add event (admin or teacher)</td></tr>
           <tr><td>See LTI / LMS integration status (beside LMS)</td><td>Administration → Integrations</td></tr>
@@ -663,7 +419,7 @@
           <tr><td>Fix sections / enrollments</td><td>Administration → Classes</td></tr>
           <tr><td>Register a school drive</td><td>Administration → External drives</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h2 id="trouble">If something breaks</h2>
       <h4>I do not see Assign to class</h4>
@@ -684,7 +440,7 @@
 
       <h4>Extraction or lesson generation seems stuck</h4>
       <p>
-        In Adaptive Classroom, catalog import and Make a lesson are background jobs. Reload and look
+        In Adaptillo, catalog import and Make a lesson are background jobs. Reload and look
         at the job strip; use Cancel if needed. Mathwise extraction progress is more tied to the
         open page today, so keep that tab open until questions appear, or re-run from File Manager.
       </p>
@@ -718,11 +474,19 @@
           <a href="../index.html">Thoughtlane home</a>
           <a href="../products/mathwise/getting-started.html">Mathwise quick start</a>
           <a href="../products/knowledge-hub/getting-started.html">School library quick start</a>
-          <a href="../products/socratic-dialogue/getting-started.html">Adaptive Classroom quick start</a>
+          <a href="../products/socratic-dialogue/getting-started.html">Adaptillo quick start</a>
           <a href="mailto:info@thoughtlane.com">Contact</a>
         </nav>
       </footer>
-    </main>
-  </div>
+    </div></div></section>
+</main>
+<footer class="foot">
+<div class="cols"><div><a class="logo" href="../index.html"><img src="../assets/thoughtlane-mark-lite.svg" alt="" width="46" height="46">Thoughtlane</a><p>Learning apps for students, and document and sales tools for companies.</p></div>
+<div><b>Learning</b><a href="../products/wonderloop/index.html">Wonderloop</a><a href="../products/mathwise/index.html">Mathwise</a><a href="../products/adaptillo/index.html">Adaptillo</a></div><div><b>Business</b><a href="../products/docket/index.html">Docket</a><a href="../products/prospector/index.html">Prospector</a></div>
+<div><b>Explore</b><a href="../for-schools.html">For schools</a><a href="../pricing/index.html">Pricing</a><a href="../guides/index.html">Guides</a><a href="../join.html">Join the community</a><a href="../index.html#contact">Contact</a></div>
+<div><b>Policies</b><a href="../privacy.html">Privacy</a><a href="../fair-use-policy.html">Fair use</a><a href="../terms.html">Terms</a><a href="../accessibility.html">Accessibility</a></div></div>
+<div class="end"><span>© <span id="year">2026</span> Thoughtlane. All rights reserved.</span><a href="mailto:info@thoughtlane.com">info@thoughtlane.com</a></div>
+</footer>
+<script src="../js/site.js"></script>
 </body>
 </html>

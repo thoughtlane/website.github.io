@@ -1,289 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mathwise | From worksheet to trusted steps</title>
-  <meta name="description" content="Upload a worksheet. Get clear steps or guided practice. Assign the sheet to a section by name. Mathwise by Thoughtlane." />
-  <meta property="og:title" content="Mathwise" />
-  <meta property="og:description" content="Step-by-step math help, guided practice, and class assignment for schools." />
-  <meta name="theme-color" content="#111111" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathwise | Math help, one checked step at a time</title>
+<meta name="description" content="Mathwise has ready-made math courses to learn by doing, checks each step a student writes, and turns your own worksheets into practice.">
+<meta property="og:title" content="Mathwise | Math help, one checked step at a time">
+<meta property="og:description" content="Mathwise has ready-made math courses to learn by doing, checks each step a student writes, and turns your own worksheets into practice.">
+<link rel="icon" href="../../assets/thoughtlane-mark-lite.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="top">
-    <a class="brand" href="#top" aria-label="Mathwise home">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-name">Mathwise</span>
-    </a>
-    <nav class="top-nav" aria-label="Primary">
-      <a href="#how">How it works</a>
-      <a href="#solver">Solve</a>
-      <a href="#booster">Practice</a>
-      <a href="#classroom">Classroom</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <div class="top-actions">
-      <a class="link-quiet" href="../../index.html">Thoughtlane</a>
-      <a class="btn btn-fill" href="mailto:info@thoughtlane.com">Talk to us</a>
-    </div>
-    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
-      <span></span><span></span>
-    </button>
-  </header>
-
-  <nav class="mobile-nav" id="mobile-nav" hidden>
-    <a href="#how">How it works</a>
-    <a href="#solver">Solve</a>
-    <a href="#booster">Practice</a>
-    <a href="#classroom">Classroom</a>
-    <a href="#faq">FAQ</a>
-    <a href="../../index.html">Thoughtlane</a>
-    <a href="mailto:info@thoughtlane.com">Talk to us</a>
-  </nav>
-
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-brand">
-      <div class="hero-copy">
-        <p class="hero-brand" id="hero-brand">Mathwise</p>
-        <h1 class="hero-title">The sheet you assigned.<br />Help that stays on it.</h1>
-        <p class="hero-lede">
-          Upload an image or PDF. Get clear steps, or let students practice with the next hint — not the finished answer.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-fill btn-lg" href="mailto:info@thoughtlane.com">Talk to us</a>
-          <a class="btn btn-ghost btn-lg" href="./getting-started.html">Getting started</a>
-        </div>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="product-stage">
-          <div class="product-chrome">
-            <span></span><span></span><span></span>
-            <p>Q3 · Solve for x</p>
-          </div>
-          <div class="product-body">
-            <aside class="product-lesson">
-              <p class="product-kicker">Question</p>
-              <p>Find the roots of x² − 5x + 6 = 0. Show each transformation.</p>
-            </aside>
-            <div class="product-qa">
-              <p class="product-kicker">Steps</p>
-              <p class="product-q is-live">Factor: (x − 2)(x − 3) = 0</p>
-              <div class="product-answer">
-                <span class="cursor"></span>
-                Therefore x = 2 or x = 3. Checked and ready to review.
-              </div>
-              <div class="product-meta">
-                <span>Clear steps · verified</span>
-                <span class="pill">Accept</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="strip" aria-label="Product pillars">
-      <p><strong>Step-by-step solve</strong>: show the work</p>
-      <p><strong>Guided practice</strong>: hints without the full answer</p>
-      <p><strong>Assign to class</strong>: sections, due dates, progress</p>
-    </section>
-
-    <section class="section" id="how">
-      <header class="section-head">
-        <h2>Upload once. Extract. Solve or practice.</h2>
-        <p>Built for educators and students who need explainable math help.</p>
-      </header>
-      <ol class="steps">
-        <li>
-          <span class="step-num">01</span>
-          <h3>Upload</h3>
-          <p>Drop a photo or PDF of a question sheet. Keep runs organized by topic or class.</p>
-        </li>
-        <li>
-          <span class="step-num">02</span>
-          <h3>Extract</h3>
-          <p>Questions are pulled out of the page, ready to solve or practice one at a time.</p>
-        </li>
-        <li>
-          <span class="step-num">03</span>
-          <h3>Solve or practice</h3>
-          <p>Mathwise returns step-by-step solutions, or Cognitive Booster coaches you line by line.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="section section-split" id="solver">
-      <div class="split-copy">
-        <h2>Mathwise stays explainable.</h2>
-        <p>
-          Solutions come with clear steps you can review, reopen, and export. Built for classrooms that need trust, not a black-box answer.
-        </p>
-        <ul class="check-list">
-          <li>Image and PDF input</li>
-          <li>Solve all questions or one at a time</li>
-          <li>Similar practice questions</li>
-          <li>Export to share with students</li>
-        </ul>
-        <a class="btn btn-fill" href="mailto:info@thoughtlane.com">Talk to us about Mathwise</a>
-      </div>
-      <div class="split-visual teacher-board" aria-hidden="true">
-        <div class="board-row">
-          <span>Worksheet · 12 questions</span>
-          <span class="tag wait">Working</span>
-        </div>
-        <div class="board-row is-focus">
-          <span>Q3 · steps ready</span>
-          <span class="tag ok">Reviewed</span>
-        </div>
-        <div class="board-row">
-          <span>Export · share pack</span>
-          <span class="tag ok">PDF</span>
-        </div>
-        <div class="board-graph">
-          <svg viewBox="0 0 240 90" role="presentation">
-            <path class="graph-line" d="M8 70 C40 68, 50 40, 80 42 S130 75, 160 38 S200 20, 232 28" fill="none" stroke-width="2.5" />
-            <circle cx="80" cy="42" r="4" />
-            <circle cx="160" cy="38" r="4" />
-            <circle cx="232" cy="28" r="4" />
-          </svg>
-          <p>Progress across the sheet</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-study" id="booster">
-      <header class="section-head section-head-light">
-        <h2>Cognitive Booster: practice that thinks with you.</h2>
-        <p>Write one step at a time. Ask for the next hint, not the whole answer. Check as you go.</p>
-      </header>
-      <div class="study-stage" aria-hidden="true">
-        <div class="drop-mock">
-          <p class="drop-title">Your turn</p>
-          <p>Step editor · one line at a time</p>
-          <div class="file-chip">Hint · next factor only</div>
-          <div class="gen-bar"><span></span></div>
-          <p class="gen-label">Checking your step…</p>
-        </div>
-      </div>
-      <p class="study-privacy">Hints never dump the full solution up front. Practice stays attached to the question you are working on.</p>
-      <a class="btn btn-fill btn-lg" href="mailto:info@thoughtlane.com">Ask about Cognitive Booster</a>
-    </section>
-
-    <section class="section section-split" id="classroom">
-      <div class="split-copy">
-        <h2>Assign practice to a real class.</h2>
-        <p>
-          Pick the worksheet <strong>by name</strong>, pick the section, set a due date if you want. Students open it from <strong>My assignments</strong>.
-        </p>
-        <ul class="check-list">
-          <li>Assign by worksheet name — not a cryptic id</li>
-          <li>My assignments for students</li>
-          <li>Progress per student on that sheet</li>
-          <li>Same class list as the school library and Adaptive Classroom</li>
-        </ul>
-        <a class="btn btn-fill" href="mailto:info@thoughtlane.com">Talk to us about classrooms</a>
-      </div>
-      <div class="split-visual teacher-board" aria-hidden="true">
-        <div class="board-row is-focus">
-          <span>Grade 8 · Algebra A</span>
-          <span class="tag ok">Assigned</span>
-        </div>
-        <div class="board-row">
-          <span>Sheet · Quadratic roots</span>
-          <span class="tag wait">Due Fri</span>
-        </div>
-        <div class="board-row">
-          <span>18 / 24 started practice</span>
-          <span class="tag ok">Progress</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="access">
-      <header class="section-head">
-        <h2>Helpful by design.</h2>
-        <p>In-app Help, clear status messages, and Thoughtlane themes: light paper or black with lime.</p>
-      </header>
-      <div class="access-grid">
-        <div>
-          <h3>Help coach</h3>
-          <p>Guided steps on the screen you are on, including Assign to class and My assignments.</p>
-        </div>
-        <div>
-          <h3>Clear feedback</h3>
-          <p>Success and coach messages stay on screen (never sound-only).</p>
-        </div>
-        <div>
-          <h3>Themes</h3>
-          <p>Thoughtlane lime on paper or black, plus additional comfort themes.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-faq" id="faq">
-      <header class="section-head">
-        <h2>Questions, answered.</h2>
-        <p>What educators and learners ask first.</p>
-      </header>
-      <div class="faq">
-        <details>
-          <summary>How is Mathwise different from a chatbot?</summary>
-          <p>Mathwise is built for <strong>school worksheets</strong>: extract questions, show trusted steps, reopen past work, and export, not a one-off chat reply.</p>
-        </details>
-        <details>
-          <summary>What is Cognitive Booster?</summary>
-          <p>Guided practice: you write steps, request <strong>next-step hints</strong>, check along the way, and track progress, without seeing the full answer up front.</p>
-        </details>
-        <details>
-          <summary>Can we organize many worksheets?</summary>
-          <p>Yes. Keep uploads and past runs in folders by topic, grade, or date, with search when you need an earlier sheet.</p>
-        </details>
-        <details>
-          <summary>Can teachers assign practice to a class?</summary>
-          <p>Yes. Use <strong>Assign to class</strong> and pick the worksheet by name, or assign the sheet you have open from Generated questions. Sections come from Administration → Classes. Students open work from <strong>My assignments</strong>.</p>
-        </details>
-        <details>
-          <summary>Is there in-app help?</summary>
-          <p>Use <strong>Help</strong> in the header for a guided tour of the screen you are on.</p>
-        </details>
-        <details>
-          <summary>Can we post a notice for the whole school?</summary>
-          <p>Yes. Schedule announcements that appear across Thoughtlane products (useful for term starts, maintenance windows, or classroom reminders).</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="section section-end" aria-labelledby="end-title">
-      <p class="hero-brand" id="end-title">Mathwise</p>
-      <h2>Bring one worksheet and one section.</h2>
-      <p>If students can practice that sheet with hints, and you can see who started, it is doing its job.</p>
-      <div class="hero-cta">
-        <a class="btn btn-fill btn-lg" href="mailto:info@thoughtlane.com">Talk to us</a>
-        <a class="btn btn-ghost btn-lg" href="../../index.html#products">All products</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="foot-brand">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>Mathwise</span>
-    </div>
-    <p>Step-by-step math help for schools · Thoughtlane</p>
-    <nav aria-label="Footer">
-      <a href="../../index.html">Thoughtlane</a>
-      <a href="./getting-started.html">Getting started</a>
-      <a href="./accessibility.html">Accessibility</a>
-      <a href="mailto:info@thoughtlane.com">Contact</a>
-    </nav>
-  </footer>
-
-  <script src="./script.js"></script>
+<body data-hue="blue">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+<a class="logo" href="../../index.html"><img src="../../assets/thoughtlane-mark-lite.svg" alt="" width="46" height="46">Thoughtlane</a>
+<button class="btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<details id="products"><summary>Products</summary><div class="drop"><div><b>Learning</b><a href="../../products/wonderloop/index.html"><span class="ic sun " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 18h5c9 0 11-12 5-12s-4 12 5 12h5"/></svg></span><span>Wonderloop</span><small>Games and lessons, age 2 to grade 12</small></a><a href="../../products/mathwise/index.html" aria-current="page"><span class="ic blue " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></span><span>Mathwise</span><small>Math help that checks each step</small></a><a href="../../products/adaptillo/index.html"><span class="ic teal " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v14M3 5h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5v13h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3H3z"/></svg></span><span>Adaptillo</span><small>A tutor for other subjects</small></a></div><div><b>Business</b><a href="../../products/docket/index.html"><span class="ic ink " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4"/></svg></span><span>Docket</span><small>Controlled documents and standards</small></a><a href="../../products/prospector/index.html"><span class="ic rose " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></span><span>Prospector</span><small>Sales emails you approve first</small></a></div></div></details>
+<a href="../../for-schools.html">For schools</a>
+<a href="../../pricing/index.html">Pricing</a>
+<a href="../../index.html#about">About</a>
+<a class="btn main" href="../../index.html#contact">Contact us</a>
+</nav></div></header>
+<main id="main">
+<section class="hero"><div class="split"><div><div class="kind"><span class="ic blue big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></span><span>Mathwise<small>Grade 5 and up</small></span></div><h1>Find out which step went wrong</h1><p class="lead">Students write out their solution line by line, the way they would on paper. Mathwise checks each line. If one is wrong, they get a hint and try again.</p><div class="btns"><a class="btn main" href="../../pricing/family-pricing.html">See family plans</a><a class="btn white" href="../../pricing/school-pricing.html">School pricing</a></div></div><figure class="shot "><img src="../../assets/img/mathwise-steps.webp" alt="Mathwise practice: three checked lines of a word problem beside a coach board with a picture" width="1500" height="1137"></figure></div></section>
+<section class="panel"><div class="split flip"><div><h3>A hint for the line you’re on</h3><p class="soft">This student was asked how far it is from −5 to 6 and wrote 4. Mathwise marks the line as wrong and explains how distance works on a number line. The student still has to find the answer.</p></div><figure class="shot "><img src="../../assets/img/mathwise-hint.webp" alt="The student’s line marked wrong on the right, and the coach’s hint for that line on the left" width="1600" height="512" loading=lazy></figure></div></section>
+<section class="panel" id="courses"><div class="head"><h2>Courses you can start today</h2><p class="lead">We’ve already picked and sorted the topics, from early math to calculus. You learn each one by trying things out.</p></div>
+<ul class="chips"><li>Early math</li><li>Foundations</li><li>Algebra</li><li>Geometry</li><li>Trigonometry</li><li>Calculus</li><li>Linear algebra</li><li>Probability and statistics</li><li>Puzzles and patterns</li></ul>
+<div class="split"><div><h3>Go straight to what you’re stuck on</h3><p class="soft">This is the algebra course. It goes from like terms to logarithms. Open the topic you need, or start at the top.</p></div><figure class="shot crop"><img src="../../assets/img/mathwise-topics.webp" alt="Mathwise course page with Algebra open, a parabola with draggable dots, and topics grouped under headings such as Lines, Systems and Quadratics" width="1600" height="1276" loading=lazy></figure></div>
+<div class="split flip"><div><h3>Drag the graph around</h3><p class="soft">Move a point and the graph changes with it. The tutorial is right beside it, and you can have it read aloud.</p></div><figure class="shot crop"><img src="../../assets/img/mathwise-polynomials.webp" alt="Polynomials topic with a graph of a cubic on the left and the written tutorial with a Listen button on the right" width="1600" height="1316" loading=lazy></figure></div></section>
+<section class="panel tint"><div class="head"><h2>Using your own worksheets</h2></div><ol class="steps" style="--n:4"><li><b>Upload</b>Add a photo or PDF of the sheet, or send it from a phone with a QR code.</li><li><b>Check</b>Mathwise finds the questions on the page and lists them one by one.</li><li><b>Assign</b>Choose the sheet and the class, and set a due date if you want one.</li><li><b>Follow up</b>See how each student did. If they need more practice, make some similar questions.</li></ol></section>
+<section class="panel"><div class="split" style="align-items:start"><h2>Questions about Mathwise</h2><div><details class="q"><summary>How is it different from a chatbot?</summary><div>A chatbot will usually just give you the answer. Mathwise takes the questions from your worksheet, checks the steps you write and saves your work so you can come back to it.</div></details><details class="q"><summary>Does it show full solutions?</summary><div>Teachers can get full solutions to use as an answer key. Students doing guided practice only get the next hint.</div></details><details class="q"><summary>Can teachers assign practice?</summary><div>Yes. Choose the worksheet and the class, and it shows up with the rest of the students’ assigned work.</div></details><details class="q"><summary>Is there a guide?</summary><div>Yes. Read <a href="../../guides/mathwise.html">getting started with Mathwise</a>.</div></details></div></div></section>
+<section class="panel hue"><div class="end"><div><h2>Try it with one of your worksheets</h2><p class="lead" style="margin-top:14px">Send us a worksheet you already use and we’ll show you how it works in Mathwise.</p></div><div class="btns"><a class="btn white" href="mailto:info@thoughtlane.com?subject=Mathwise">Talk to us</a><a class="btn white" href="../../pricing/index.html">See pricing</a></div></div></section>
+</main>
+<footer class="foot">
+<div class="cols"><div><a class="logo" href="../../index.html"><img src="../../assets/thoughtlane-mark-lite.svg" alt="" width="46" height="46">Thoughtlane</a><p>Learning apps for students, and document and sales tools for companies.</p></div>
+<div><b>Learning</b><a href="../../products/wonderloop/index.html">Wonderloop</a><a href="../../products/mathwise/index.html">Mathwise</a><a href="../../products/adaptillo/index.html">Adaptillo</a></div><div><b>Business</b><a href="../../products/docket/index.html">Docket</a><a href="../../products/prospector/index.html">Prospector</a></div>
+<div><b>Explore</b><a href="../../for-schools.html">For schools</a><a href="../../pricing/index.html">Pricing</a><a href="../../guides/index.html">Guides</a><a href="../../join.html">Join the community</a><a href="../../index.html#contact">Contact</a></div>
+<div><b>Policies</b><a href="../../privacy.html">Privacy</a><a href="../../fair-use-policy.html">Fair use</a><a href="../../terms.html">Terms</a><a href="../../accessibility.html">Accessibility</a></div></div>
+<div class="end"><span>© <span id="year">2026</span> Thoughtlane. All rights reserved.</span><a href="mailto:info@thoughtlane.com">info@thoughtlane.com</a></div>
+</footer>
+<script src="../../js/site.js"></script>
 </body>
 </html>
