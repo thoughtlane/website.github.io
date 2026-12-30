@@ -3,18 +3,18 @@
 @font-face{font-family:"Schibsted Grotesk";src:url("../assets/schibsted-grotesk.woff2") format("woff2");font-weight:400 900;font-display:swap}
 :root{color-scheme:light}
 body{
-  --hue:#2fd0c8;--on-hue:#161a22;
+  --hue:#7440cc;--on-hue:#fff;
   --ink:#161a22;--soft:#565d69;--line:#e1e6ee;--field:#c6cfdc;--good:#0b7d62;--warn:#b3401c;
   --ground:color-mix(in oklab,var(--hue) 9%,white);
   --tint:color-mix(in oklab,var(--hue) 12%,white);
   --tint-strong:color-mix(in oklab,var(--hue) 24%,white);
-  --deep:#075f62;
+  --deep:color-mix(in oklab,var(--hue) 82%,black);
   --gap:12px;--r:28px;--pad:clamp(20px,4.6vw,72px)
 }
-[data-hue=blue]{--hue:#1a5fd6;--on-hue:#fff;--deep:color-mix(in oklab,var(--hue) 82%,black)}
-[data-hue=teal]{--hue:#08746d;--on-hue:#fff;--deep:color-mix(in oklab,var(--hue) 82%,black)}
+[data-hue=blue]{--hue:#1a5fd6}
+[data-hue=teal]{--hue:#08746d}
 [data-hue=sun]{--hue:#ffc93c;--on-hue:#161a22;--deep:#6b4c00;--ground:#fff3cf;--tint:#ffefbd;--tint-strong:#ffe08a}
-[data-hue=ink]{--hue:#161a22;--on-hue:#fff;--deep:#161a22;--ground:#eceef2;--tint:#f1f4f8;--tint-strong:#d9dee7}
+[data-hue=ink]{--hue:#161a22;--deep:#161a22;--ground:#eceef2;--tint:#f1f4f8;--tint-strong:#d9dee7}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -60,7 +60,7 @@ ul,ol{margin:0;padding-left:20px}
 .burger{display:none}
 
 /* product badge */
-.ic{--c:#2fd0c8;--o:#161a22;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--c);color:var(--o);flex:none}
+.ic{--c:#7440cc;--o:#fff;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--c);color:var(--o);flex:none}
 .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ic.blue{--c:#1a5fd6}.ic.teal{--c:#08746d}.ic.sun{--c:#ffc93c;--o:#161a22}.ic.ink{--c:#161a22;--o:#fff}.ic.rose{--c:#c0276d;--o:#fff}
 .ic.big{width:56px;height:56px;border-radius:18px}.ic.big svg{width:30px;height:30px}
