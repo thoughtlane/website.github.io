@@ -4,7 +4,7 @@
 const PRICE={w:[5.99,58],m:[9.99,96],a:[9.99,96],wm:[13.99,135],wa:[13.99,135],ma:[16.99,164],wma:[20.99,202]};
 const FAMILY=[28.99,279],EXTRA=[7.99,77],MAX=6;
 // The trial starts by making an account, with no card. site.js keeps a referral code in the tl_ref cookie, and it goes along here too.
-const SIGNUP='https://myclassroom.thoughtlane.com/login?mode=signup';
+const SIGNUP='https://myclassroom.thoughtlane.com/login?mode=signup&as=parent';
 const signUp=()=>{const ref=/(?:^|; )tl_ref=([0-9A-Z]{4,20})(?:;|$)/.exec(document.cookie)?.[1];return SIGNUP+(ref?'&ref='+ref:'')};
 const CONTACT_URL='tutoring-centre-pricing.html',DEMO_URL='';
 const NAME={w:'Wonderskoot',m:'Mathwise',a:'Adapatilla'},KEYS=['w','m','a'],$=i=>document.getElementById(i),c=n=>Math.round(n*100);

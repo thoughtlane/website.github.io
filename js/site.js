@@ -31,6 +31,6 @@
   box.id = 'invited';
   box.innerHTML = '<h2>You’re invited to Thoughtlane</h2><p>Your code is <b></b>. It’s free to start.</p><div class="btns"><a class="btn main">Create a family account</a></div>';
   box.querySelector('b').textContent = code;
-  box.querySelector('a').href = `https://myclassroom.thoughtlane.com/login?mode=signup&ref=${code}`;
+  box.querySelector('a').href = `https://myclassroom.thoughtlane.com/login?mode=signup&as=parent&ref=${code}`;
   main.prepend(box);
 })();
