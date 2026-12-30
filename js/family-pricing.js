@@ -1,7 +1,7 @@
 {
 // Edit prices here: [monthly, yearly]
-const PRICE={w:[4.99,48],m:[9.99,96],a:[9.99,96],wm:[12.99,125],wa:[12.99,125],ma:[16.99,164],wma:[19.99,192]};
-const FAMILY=[27.99,269],EXTRA=[7.99,77],MAX=6;
+const PRICE={w:[5.99,58],m:[9.99,96],a:[9.99,96],wm:[13.99,135],wa:[13.99,135],ma:[16.99,164],wma:[20.99,202]};
+const FAMILY=[28.99,279],EXTRA=[7.99,77],MAX=6;
 // Connect these when you go live. checkout receives the chosen plan.
 const checkout=null,CONTACT_URL='tutoring-centre-pricing.html',DEMO_URL='';
 const nextMonth=()=>{const d=new Date(),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+1);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})};

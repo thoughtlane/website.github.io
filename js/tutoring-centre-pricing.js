@@ -1,6 +1,6 @@
 {const KEY='centre-v1';
 // Edit prices here: [monthly, yearly]
-const TUTOR=[20.99,202],CENTRE=[63,605],WL=[2.5,24],PACK=[10,120],LOGIN=[[100,3.69,36],[25,4.19,41],[1,4.79,46]],SHEETS=[100,500];
+const TUTOR=[20.99,202],CENTRE=[63,605],WL=[3,29],PACK=[10,120],LOGIN=[[100,3.69,36],[25,4.19,41],[1,4.79,46]],SHEETS=[100,500];
 const $=i=>document.getElementById(i),c=n=>Math.round(n*100);
 const usd=n=>'$'+(n%100?(n/100).toLocaleString('en-US',{minimumFractionDigits:2}):(n/100).toLocaleString('en-US'));
 const int=(v,a,b)=>Math.min(b,Math.max(a,Math.round(+v)||0));
