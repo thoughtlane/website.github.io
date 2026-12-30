@@ -4,7 +4,7 @@ const PRICE={w:[5.99,58],m:[9.99,96],a:[9.99,96],wm:[13.99,135],wa:[13.99,135],m
 const FAMILY=[28.99,279],EXTRA=[7.99,77],MAX=6;
 // Connect these when you go live. checkout receives the chosen plan.
 const checkout=null,CONTACT_URL='tutoring-centre-pricing.html',DEMO_URL='';
-const nextMonth=()=>{const d=new Date(),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+1);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})};
+const trialEnd=()=>{const d=new Date();d.setDate(d.getDate()+14);return d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})};
 const NAME={w:'Wonderloop',m:'Mathwise',a:'Adaptillo'},KEYS=['w','m','a'],$=i=>document.getElementById(i),c=n=>Math.round(n*100);
 const usd=n=>'$'+(n%100?(n/100).toFixed(2):(n/100).toLocaleString('en-US'));
 const title=k=>k==='wma'?'All Access':[...k].map(x=>NAME[x]).join(' + ');
@@ -34,12 +34,12 @@ function draw(){
   $('lines').innerHTML=r.lines.map(l=>`<li><span>${l.t}<small>${l.d}</small></span><b>${usd(l.v)}</b></li>`).join('')||'<li>Add a product to see your price.</li>';
   $('tot').innerHTML=`${usd(r.total)} <small>${u}</small>`;$('mt').innerHTML=`<b>${usd(r.total)}</b> ${u}`;
   const m=best(s.kids,0).total,y=best(s.kids,1).total;
-  $('per').textContent=!r.total?'':b?`Works out at ${usd(Math.round(y/12))} a month. After your free month, billed once a year.`:'After your free month, billed monthly. Cancel any time.';
+  $('per').textContent=!r.total?'':b?`Works out at ${usd(Math.round(y/12))} a month. After your two-week free trial, billed once a year.`:'After your two-week free trial, billed monthly. Cancel any time.';
   $('save').textContent=!r.total?'':b?`You save ${usd(m*12-y)} a year compared with paying monthly.`:`Pay yearly and save ${usd(m*12-y)} a year.`;
   const full=best(s.kids.map(x=>({...x,p:'wma'})),b).total,more=full-r.total;
   $('nudge').hidden=!(r.total&&more>0&&more<=(b?7000:701));
   $('nudge').textContent=`Get all three products${s.kids.length>1?' for every child':''} for ${usd(more)} more`;
-  $('first').textContent=r.total?`You pay nothing today. If you start today, your first payment is ${usd(r.total)} plus any tax on ${nextMonth()}, and your plan then renews every ${b?'year':'month'} until you cancel. Cancel before that date and you pay nothing. We'll email you a reminder 7 days before.`:'';
+  $('first').textContent=r.total?`You pay nothing today. If you start today, your first payment is ${usd(r.total)} plus any tax on ${trialEnd()}, and your plan then renews every ${b?'year':'month'} until you cancel. Cancel before that date and you pay nothing. We'll email you a reminder 7 days before.`:'';
   $('go').disabled=!r.total;$('go').style.opacity=r.total?1:.5;$('msg').textContent='';
   try{localStorage.setItem('plan-v1',JSON.stringify(s))}catch{}
   
