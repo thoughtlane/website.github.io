@@ -1,6 +1,6 @@
 {const KEY='school-v1';
 // Edit prices here: [class licence, 100+, 500+, 1,000+, 5,000+]
-const P={w:[85,3.4,3,2.55,2.15],m:[299,10.2,8.5,6.8,5.95],a:[299,10.2,8.5,6.8,5.95],ma:[469,16.15,13.6,11.05,9.35],wma:[510,17.85,15.3,12.75,10.2]},LEV=[0,100,500,1000,5000];
+const P={w:[106,4.25,3.75,3.2,2.7],m:[332,11.35,9.45,7.55,6.6],a:[299,10.2,8.5,6.8,5.95],ma:[498,17.15,14.45,11.75,9.95],wma:[567,19.85,17,14.15,11.35]},LEV=[0,100,500,1000,5000];
 const $=i=>document.getElementById(i),c=n=>Math.round(n*100);
 const usd=n=>'$'+(n%100?(n/100).toLocaleString('en-US',{minimumFractionDigits:2}):(n/100).toLocaleString('en-US'));
 const int=(v,a,b)=>Math.min(b,Math.max(a,Math.round(+v)||0));
