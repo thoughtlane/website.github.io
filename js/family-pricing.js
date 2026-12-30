@@ -1,8 +1,11 @@
 {
-// When a price changes, change it in the plan list in pricing/family-pricing.html too and in its structured data near the top. Search engines and AI assistants read it there.
+// The prices of today come from Administration through js/prices.js. The typed ones are for when that can't be read.
+// When a price changes, change it here, in the plan list in pricing/family-pricing.html too and in its structured data near the top. Search engines and AI assistants read it there.
 // Edit prices here: [monthly, yearly]
 const PRICE={w:[5.99,58],m:[9.99,96],a:[9.99,96],wm:[13.99,135],wa:[13.99,135],ma:[16.99,164],wma:[20.99,202]};
 const FAMILY=[28.99,279],EXTRA=[7.99,77],MAX=6;
+const today=()=>{const put=window.tlPrices?.put;if(!put)return;for(const k in PRICE)put(PRICE[k],'family-'+k);put(FAMILY,'family-all');put(EXTRA,'family-extra')};
+today();
 // The trial starts by making an account, with no card. site.js keeps a referral code in the tl_ref cookie, and it goes along here too.
 const SIGNUP='https://myclassroom.thoughtlane.com/login?mode=signup&as=parent';
 const signUp=()=>{const ref=/(?:^|; )tl_ref=([0-9A-Z]{4,20})(?:;|$)/.exec(document.cookie)?.[1];return SIGNUP+(ref?'&ref='+ref:'')};
@@ -54,9 +57,11 @@ $('nudge').onclick=()=>{s.kids.forEach(k=>k.p='wma');draw()};
 $('go').onclick=()=>{location.href=signUp()};
 $('demo').onclick=()=>{if(DEMO_URL)location.href=DEMO_URL;else $('dmsg').innerHTML='The demo isn’t open yet. <a href="mailto:info@thoughtlane.com?subject=Demo">Email us</a> and we’ll tell you when it is.'};
 $('ctr').onclick=()=>{location.href=CONTACT_URL};
-$('plans').innerHTML=PLANS.map((p,i)=>`<button type="button" data-i="${i}"><span>${p.t}</span><b>${usd(c(p.p[0]))} a month</b><small>${p.d}</small><small>or ${usd(c(p.p[1]))} a year</small></button>`).join('');
+const cards=()=>{$('plans').innerHTML=PLANS.map((p,i)=>`<button type="button" data-i="${i}"><span>${p.t}</span><b>${usd(c(p.p[0]))} a month</b><small>${p.d}</small><small>or ${usd(c(p.p[1]))} a year</small></button>`).join('')};
+cards();
 $('plans').onclick=e=>{const x=e.target.closest('button');if(!x)return;s.kids=PLANS[x.dataset.i].kids.map(k=>({...k}));s.i=0;draw();document.getElementById('build').scrollIntoView();$('bm').focus({preventScroll:true})};
 const ok=d=>d&&Array.isArray(d.kids)&&d.kids.length&&d.kids.length<=MAX&&d.kids[d.i]&&d.kids.every(k=>typeof k.p==='string'&&k.g>=-1&&k.g<13);
 const start=d=>{let o=d;if(!ok(o))try{o=JSON.parse(localStorage.getItem('plan-v1'))}catch{}if(ok(o))s=o;draw()};
 start();
+window.tlPrices?.onChange(()=>{today();cards();draw()});
 }

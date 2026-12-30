@@ -1,7 +1,10 @@
 {const KEY='centre-v1';
-// When a price changes, change it in the price table in pricing/tutoring-centre-pricing.html too. Search engines and AI assistants read it there.
+// The prices of today come from Administration through js/prices.js. The typed ones are for when that can't be read.
+// When a price changes, change it here, in the price table in pricing/tutoring-centre-pricing.html too. Search engines and AI assistants read it there.
 // Edit prices here: [monthly, yearly]. Keep every monthly student login at 5.99 or above.
 const TUTOR=[20.99,202],CENTRE=[63,605],WL=[5.99,58],PACK=[10,120],LOGIN=[[25,6.99,68],[1,7.99,77]],SHEETS=[100,500],QUOTE=100;
+const today=()=>{const put=window.tlPrices?.put;if(!put)return;put(TUTOR,'centre-tutor');put(CENTRE,'centre-centre');put(WL,'centre-wonderskoot');put(PACK,'centre-sheets');put(LOGIN[0],'centre-login-25',1);put(LOGIN[1],'centre-login',1)};
+today();
 const $=i=>document.getElementById(i),c=n=>Math.round(n*100);
 const usd=n=>'$'+(n%100?(n/100).toLocaleString('en-US',{minimumFractionDigits:2}):(n/100).toLocaleString('en-US'));
 const int=(v,a,b)=>Math.min(b,Math.max(a,Math.round(+v)||0));
@@ -24,6 +27,8 @@ function out(){const b=s.b,u=b?'a year':'a month',lt=LOGIN.find(l=>s.ln>=l[0]);
 function draw(){F.forEach(f=>$(f[0]).value=s[f[0]]);out()}
 F.forEach(f=>{const e=$(f[0]);e.oninput=()=>{s[f[0]]=int(e.value,f[2],f[3]);out()};e.onchange=()=>e.value=s[f[0]]});
 $('bm').onclick=()=>{s.b=0;out()};$('by').onclick=()=>{s.b=1;out()};
-$('tb').innerHTML=[['Tutor: 1 staff account, 100 new sheets a month',TUTOR],['Centre: up to 5 staff accounts, 500 new sheets a month',CENTRE],['Mathwise + Adapatilla login, 1–24 students, each',LOGIN[1].slice(1)],['Mathwise + Adapatilla login, 25–99 students, each',LOGIN[0].slice(1)],['Wonderskoot login, each',WL],['100 student logins or more'],['100 more sheets a month',PACK]].map(r=>`<tr><td style="white-space:normal">${r[0]}</td>${r[1]?r[1].map(v=>`<td>${usd(c(v))}</td>`).join(''):'<td>By quote</td><td>By quote</td>'}</tr>`).join('');
+const table=()=>{$('tb').innerHTML=[['Tutor: 1 staff account, 100 new sheets a month',TUTOR],['Centre: up to 5 staff accounts, 500 new sheets a month',CENTRE],['Mathwise + Adapatilla login, 1–24 students, each',LOGIN[1].slice(1)],['Mathwise + Adapatilla login, 25–99 students, each',LOGIN[0].slice(1)],['Wonderskoot login, each',WL],['100 student logins or more'],['100 more sheets a month',PACK]].map(r=>`<tr><td style="white-space:normal">${r[0]}</td>${r[1]?r[1].map(v=>`<td>${usd(c(v))}</td>`).join(''):'<td>By quote</td><td>By quote</td>'}</tr>`).join('')};
+table();
 boot(d=>d&&F.every(f=>Number.isFinite(d[f[0]])&&d[f[0]]>=f[2]&&d[f[0]]<=f[3])&&(d.b===0||d.b===1),draw);
+window.tlPrices?.onChange(()=>{today();table();out()});
 }

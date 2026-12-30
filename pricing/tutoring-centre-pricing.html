@@ -39,8 +39,8 @@
 </nav></div></header>
 <main id="main">
 <div class="px" style="display:contents">
-<section class="hero"><nav class="tabs" aria-label="Pricing"><a href="index.html">Overview</a><a href="family-pricing.html">Families</a><a href="school-pricing.html">Schools</a><a href="tutoring-centre-pricing.html" aria-current="page">Tutors and centres</a></nav><h1>Fresh practice from your own worksheets</h1><p class="lead">For tutors and tutoring centres, from $20.99 a month. Your first two weeks are free, with no credit card required.</p>
-<div class="calc"><div class="fields"><h2 >Estimate your price</h2><div class="set" role="group" aria-label="Billing" style="margin-bottom:18px"><button type="button" id="bm">Monthly</button><button type="button" id="by">Yearly, save up to 20%</button></div><div id="fields"></div></div>
+<section class="hero"><nav class="tabs" aria-label="Pricing"><a href="index.html">Overview</a><a href="family-pricing.html">Families</a><a href="school-pricing.html">Schools</a><a href="tutoring-centre-pricing.html" aria-current="page">Tutors and centres</a></nav><h1>Fresh practice from your own worksheets</h1><p class="lead">For tutors and tutoring centres, from <span data-price="centre-tutor:month">$20.99</span> a month. Your first two weeks are free, with no credit card required.</p>
+<div class="calc"><div class="fields"><h2 >Estimate your price</h2><div class="set" role="group" aria-label="Billing" style="margin-bottom:18px"><button type="button" id="bm">Monthly</button><button type="button" id="by">Yearly, save up to <span data-save="centre">20%</span></button></div><div id="fields"></div></div>
 <div class="out" aria-live="polite"><h3 id="plan"></h3><ul id="lines"></ul><div class="tot" id="tot"></div><p id="per"></p><p id="tax">Excludes taxes that apply in your region.</p><a id="ask" class="btn white" href="mailto:info@thoughtlane.com?subject=Tutoring%20centre%20quote" hidden>Ask for a quote</a><button id="copy" type="button">Copy this estimate</button><p id="msg" role="status" style="margin:10px 0 0"></p></div></div></section>
 <section class="panel"><h2>What your centre gets</h2><div class="pics">
 <figure><img loading="lazy" src="../assets/img/adapatilla-practice.webp" alt="Adapatilla practice page with retrieval practice, spaced repetition and interleaving"><h3>10 kinds of practice</h3><p>Adapatilla turns worksheets and YouTube videos into flash cards, matching, ordering, written answers, projects and more, for other school subjects.</p></figure>
@@ -64,6 +64,7 @@
 <div class="end"><span>© <span id="year">2026</span> Thoughtlane. All rights reserved.</span><a href="mailto:info@thoughtlane.com">info@thoughtlane.com</a></div>
 </footer>
 <script src="../js/site.js"></script>
+<script src="../js/prices.js"></script>
 <script src="../js/tutoring-centre-pricing.js"></script>
 </body>
 </html>

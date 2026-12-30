@@ -47,7 +47,7 @@
 <p class="soft">Choose one product or combine all three. We always work out the lowest price for your picks. These are founding prices for our first 1,000 subscribers in 2027.</p>
 <div class="set" style="margin-top:18px"><button id="demo" type="button" class="btn main" style="border:0;background:var(--hue);color:#fff">Try the demo</button><span id="dmsg" role="status">No sign-up needed.</span></div>
 <div class="bar"><div class="set" id="kids" role="group" aria-label="Children"></div>
-<div class="set" role="group" aria-label="Billing"><button id="bm" type="button">Monthly</button><button id="by" type="button">Yearly, save up to 20%</button></div></div>
+<div class="set" role="group" aria-label="Billing"><button id="bm" type="button">Monthly</button><button id="by" type="button">Yearly, save up to <span data-save="family">20%</span></button></div></div>
 </section>
 <section class="panel" id="build"><div class="grid"><div>
 <div class="who"><label for="grade"><span id="gl">Child 1 is in</span><select id="grade"></select></label><button id="rm" type="button">Remove this child</button></div>
@@ -90,7 +90,7 @@
 
 
 <section class="panel"><h2>All plans and bundles</h2><p>Select one to load it into your plan above.</p><div id="plans"><button type="button" data-i="0"><span>Wonderskoot</span><b>$5.99 a month</b><small>Ages 2 to grade 12</small><small>or $58 a year</small></button><button type="button" data-i="1"><span>Mathwise</span><b>$9.99 a month</b><small>Grade 5 and up</small><small>or $96 a year</small></button><button type="button" data-i="2"><span>Adapatilla</span><b>$9.99 a month</b><small>Grade 5 and up</small><small>or $96 a year</small></button><button type="button" data-i="3"><span>Wonderskoot + Mathwise</span><b>$13.99 a month</b><small>Grade 5 and up</small><small>or $135 a year</small></button><button type="button" data-i="4"><span>Wonderskoot + Adapatilla</span><b>$13.99 a month</b><small>Grade 5 and up</small><small>or $135 a year</small></button><button type="button" data-i="5"><span>Mathwise + Adapatilla</span><b>$16.99 a month</b><small>Grade 5 and up</small><small>or $164 a year</small></button><button type="button" data-i="6"><span>All Access</span><b>$20.99 a month</b><small>Best value from grade 5</small><small>or $202 a year</small></button><button type="button" data-i="7"><span>Family All Access</span><b>$28.99 a month</b><small>2 children, all three products</small><small>or $279 a year</small></button></div>
-<p style="margin-top:16px">Family All Access covers 2 children. Each extra child is $7.99 a month or $77 a year.</p></section>
+<p style="margin-top:16px">Family All Access covers 2 children. Each extra child is <span data-price="family-extra:month">$7.99</span> a month or <span data-price="family-extra:year">$77</span> a year.</p></section>
 
 
 <section class="panel hue" id="promise"><div class="two"><div><h2>Founding member prices</h2><p>For the first 1,000 people who subscribe from January 1, 2027. The offer ends at 1,000 subscribers or on December 31, 2027, whichever comes first.</p></div><div>
@@ -112,6 +112,7 @@
 <div class="end"><span>© <span id="year">2026</span> Thoughtlane. All rights reserved.</span><a href="mailto:info@thoughtlane.com">info@thoughtlane.com</a></div>
 </footer>
 <script src="../js/site.js"></script>
+<script src="../js/prices.js"></script>
 <script src="../js/family-pricing.js"></script>
 </body>
 </html>
