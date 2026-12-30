@@ -1,0 +1,6 @@
+# Search engines and AI assistants are welcome to read this site.
+# This covers Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot and others.
+User-agent: *
+Disallow:
+
+Sitemap: https://www.thoughtlane.com/sitemap.xml

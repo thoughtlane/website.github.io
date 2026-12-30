@@ -1,4 +1,5 @@
 {
+// When a price changes, change it in the plan list in pricing/family-pricing.html too and in its structured data near the top. Search engines and AI assistants read it there.
 // Edit prices here: [monthly, yearly]
 const PRICE={w:[5.99,58],m:[9.99,96],a:[9.99,96],wm:[13.99,135],wa:[13.99,135],ma:[16.99,164],wma:[20.99,202]};
 const FAMILY=[28.99,279],EXTRA=[7.99,77],MAX=6;

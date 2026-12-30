@@ -1,4 +1,5 @@
 {const KEY='school-v1';
+// When a price changes, change it in the price table in pricing/school-pricing.html too. Search engines and AI assistants read it there.
 // Edit prices here, per student: [monthly, yearly]. Keep every monthly price at 5.99 or above. From QUOTE students the page shows no price.
 const P={w:[5.99,58],m:[7.99,77],a:[7.99,77],wm:[10.99,106],wa:[10.99,106],ma:[12.99,125],wma:[15.99,154]},QUOTE=100;
 const $=i=>document.getElementById(i),c=n=>Math.round(n*100);

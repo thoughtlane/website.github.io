@@ -1,4 +1,5 @@
 {const KEY='centre-v1';
+// When a price changes, change it in the price table in pricing/tutoring-centre-pricing.html too. Search engines and AI assistants read it there.
 // Edit prices here: [monthly, yearly]. Keep every monthly student login at 5.99 or above.
 const TUTOR=[20.99,202],CENTRE=[63,605],WL=[5.99,58],PACK=[10,120],LOGIN=[[25,6.99,68],[1,7.99,77]],SHEETS=[100,500],QUOTE=100;
 const $=i=>document.getElementById(i),c=n=>Math.round(n*100);

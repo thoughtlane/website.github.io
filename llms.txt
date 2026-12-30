@@ -1,0 +1,37 @@
+# Thoughtlane
+
+> Thoughtlane makes learning apps for families, schools and tutoring centres (Wonderskoot, Mathwise and Adapatilla) and enterprise software for compliance and sales teams (Docket and Prospector).
+
+Contact: info@thoughtlane.com. Prices are in US dollars, before tax, and are listed on the pricing pages.
+
+## Learning products
+
+- [Wonderskoot](https://www.thoughtlane.com/products/wonderskoot/): Over 2,400 learning games and animated lessons for ages 2 to grade 12, best for elementary. Previously called Wonderloop.
+- [Mathwise](https://www.thoughtlane.com/products/mathwise/): Math courses and practice for grade 5 and up. It checks each line a student writes and gives a hint instead of the answer.
+- [Adapatilla](https://www.thoughtlane.com/products/adapatilla/): A personalized tutor for school subjects beyond math, for grade 5 and up. Previously called Adaptillo.
+- [For schools](https://www.thoughtlane.com/for-schools.html): How teachers assign work, see who is stuck and release marks.
+
+## Enterprise products
+
+- [Docket](https://www.thoughtlane.com/products/docket/): Document control and compliance software for documents, non-conformances, suppliers and contracts.
+- [Prospector](https://www.thoughtlane.com/products/prospector/): Sales outreach software that drafts messages for a person to approve, and tracks replies, meetings and agreements.
+
+## Pricing
+
+- [Families](https://www.thoughtlane.com/pricing/family-pricing.html): Monthly and yearly plans, with the first two weeks free.
+- [Schools](https://www.thoughtlane.com/pricing/school-pricing.html): Prices per student, by quote for 100 students or more, with a free six-week pilot in one class.
+- [Tutors and tutoring centres](https://www.thoughtlane.com/pricing/tutoring-centre-pricing.html): Plans for tutors and centres, with the first two weeks free.
+- [Enterprise](https://www.thoughtlane.com/pricing/#enterprise): Docket and Prospector are priced by quote.
+
+## Guides
+
+- [Classroom guide](https://www.thoughtlane.com/guides/classroom-usage.html): Setup, assigning, weekly review and troubleshooting.
+- [Getting started with Mathwise](https://www.thoughtlane.com/guides/mathwise.html)
+- [Getting started with Adapatilla](https://www.thoughtlane.com/guides/adapatilla.html)
+
+## Policies
+
+- [Privacy](https://www.thoughtlane.com/privacy.html)
+- [Fair use](https://www.thoughtlane.com/fair-use-policy.html)
+- [Terms](https://www.thoughtlane.com/terms.html)
+- [Accessibility](https://www.thoughtlane.com/accessibility.html)
