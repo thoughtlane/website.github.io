@@ -5,7 +5,7 @@ const FAMILY=[28.99,279],EXTRA=[7.99,77],MAX=6;
 // Connect these when you go live. checkout receives the chosen plan.
 const checkout=null,CONTACT_URL='tutoring-centre-pricing.html',DEMO_URL='';
 const trialEnd=()=>{const d=new Date();d.setDate(d.getDate()+14);return d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})};
-const NAME={w:'Wonderskoot',m:'Mathwise',a:'Adaptillo'},KEYS=['w','m','a'],$=i=>document.getElementById(i),c=n=>Math.round(n*100);
+const NAME={w:'Wonderskoot',m:'Mathwise',a:'Adapatilla'},KEYS=['w','m','a'],$=i=>document.getElementById(i),c=n=>Math.round(n*100);
 const usd=n=>'$'+(n%100?(n/100).toFixed(2):(n/100).toLocaleString('en-US'));
 const title=k=>k==='wma'?'All Access':[...k].map(x=>NAME[x]).join(' + ');
 const key=k=>KEYS.filter(x=>k.p.includes(x)).join('');

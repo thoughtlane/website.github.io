@@ -9,7 +9,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(quote);$('msg').textContent='Estimate copied. Paste it into your email to us.'}catch{$('msg').textContent=quote}};
 function boot(ok,draw){const go=d=>{let o=d;if(!ok(o))try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(ok(o))s=o;draw()};go()}
 
-const NAME={w:'Wonderskoot',m:'Mathwise',a:'Adaptillo'},K=['w','m','a'],title=k=>k==='wma'?'All three':[...k].map(x=>NAME[x]).join(' + ');
+const NAME={w:'Wonderskoot',m:'Mathwise',a:'Adapatilla'},K=['w','m','a'],title=k=>k==='wma'?'All three':[...k].map(x=>NAME[x]).join(' + ');
 const rate=(k,t)=>P[k]?c(P[k][t]):c(P.w[t])+c(P[k[1]][t]);
 let s={g:[{n:220,p:'w'},{n:180,p:'ma'}]};
 function price(){const g=s.g.filter(x=>x.n&&x.p),N=g.reduce((t,x)=>t+x.n,0),opts=[];
