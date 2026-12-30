@@ -3,9 +3,10 @@
 // Edit prices here: [monthly, yearly]
 const PRICE={w:[5.99,58],m:[9.99,96],a:[9.99,96],wm:[13.99,135],wa:[13.99,135],ma:[16.99,164],wma:[20.99,202]};
 const FAMILY=[28.99,279],EXTRA=[7.99,77],MAX=6;
-// Connect these when you go live. checkout receives the chosen plan.
-const checkout=null,CONTACT_URL='tutoring-centre-pricing.html',DEMO_URL='';
-const trialEnd=()=>{const d=new Date();d.setDate(d.getDate()+14);return d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})};
+// The trial starts by making an account, with no card. site.js keeps a referral code in the tl_ref cookie, and it goes along here too.
+const SIGNUP='https://myclassroom.thoughtlane.com/login?mode=signup';
+const signUp=()=>{const ref=/(?:^|; )tl_ref=([0-9A-Z]{4,20})(?:;|$)/.exec(document.cookie)?.[1];return SIGNUP+(ref?'&ref='+ref:'')};
+const CONTACT_URL='tutoring-centre-pricing.html',DEMO_URL='';
 const NAME={w:'Wonderskoot',m:'Mathwise',a:'Adapatilla'},KEYS=['w','m','a'],$=i=>document.getElementById(i),c=n=>Math.round(n*100);
 const usd=n=>'$'+(n%100?(n/100).toFixed(2):(n/100).toLocaleString('en-US'));
 const title=k=>k==='wma'?'All Access':[...k].map(x=>NAME[x]).join(' + ');
@@ -40,8 +41,7 @@ function draw(){
   const full=best(s.kids.map(x=>({...x,p:'wma'})),b).total,more=full-r.total;
   $('nudge').hidden=!(r.total&&more>0&&more<=(b?7000:701));
   $('nudge').textContent=`Get all three products${s.kids.length>1?' for every child':''} for ${usd(more)} more`;
-  $('first').textContent=r.total?`You pay nothing today. If you start today, your first payment is ${usd(r.total)} plus any tax on ${trialEnd()}, and your plan then renews every ${b?'year':'month'} until you cancel. Cancel before that date and you pay nothing. We'll email you a reminder 7 days before.`:'';
-  $('go').disabled=!r.total;$('go').style.opacity=r.total?1:.5;$('msg').textContent='';
+  $('first').textContent='The trial needs no card, and nothing is charged when it ends.'+(r.total?` If you want to go on after that, you choose a plan yourself. This one is ${usd(r.total)} ${u} plus any tax, and renews until you cancel.`:'');
   try{localStorage.setItem('plan-v1',JSON.stringify(s))}catch{}
   
 }
@@ -51,7 +51,7 @@ $('grade').onchange=e=>{s.kids[s.i].g=+e.target.value;draw()};
 $('bm').onclick=()=>{s.b=0;draw()};$('by').onclick=()=>{s.b=1;draw()};
 KEYS.forEach(x=>$('p'+x).onchange=e=>{const k=s.kids[s.i];k.p=KEYS.filter(z=>z===x?e.target.checked:k.p.includes(z)).join('');draw()});
 $('nudge').onclick=()=>{s.kids.forEach(k=>k.p='wma');draw()};
-$('go').onclick=()=>{const plan={billing:s.b?'yearly':'monthly',...best(s.kids,s.b)};if(checkout)checkout(plan);else{const text=plan.lines.map(l=>`${l.t} (${l.d}): ${usd(l.v)}`).join('\n')+`\nTotal ${usd(plan.total)} ${s.b?'a year':'a month'}`;$('msg').innerHTML=`Online checkout isn’t open yet. Your picks are saved on this device. <a href="mailto:info@thoughtlane.com?subject=Family%20plan&body=${encodeURIComponent(text)}">Email us this plan</a> at info@thoughtlane.com and we’ll help you start.`}};
+$('go').onclick=()=>{location.href=signUp()};
 $('demo').onclick=()=>{if(DEMO_URL)location.href=DEMO_URL;else $('dmsg').innerHTML='The demo isn’t open yet. <a href="mailto:info@thoughtlane.com?subject=Demo">Email us</a> and we’ll tell you when it is.'};
 $('ctr').onclick=()=>{location.href=CONTACT_URL};
 $('plans').innerHTML=PLANS.map((p,i)=>`<button type="button" data-i="${i}"><span>${p.t}</span><b>${usd(c(p.p[0]))} a month</b><small>${p.d}</small><small>or ${usd(c(p.p[1]))} a year</small></button>`).join('');
