@@ -1,12 +1,12 @@
 {const KEY='centre-v1';
 // Edit prices here: [monthly, yearly]. Keep every monthly student login at 5.99 or above.
-const TUTOR=[20.99,202],CENTRE=[63,605],WL=[5.99,58],PACK=[10,120],LOGIN=[[100,5.99,58],[25,6.99,68],[1,7.99,77]],SHEETS=[100,500];
+const TUTOR=[20.99,202],CENTRE=[63,605],WL=[5.99,58],PACK=[10,120],LOGIN=[[25,6.99,68],[1,7.99,77]],SHEETS=[100,500],QUOTE=100;
 const $=i=>document.getElementById(i),c=n=>Math.round(n*100);
 const usd=n=>'$'+(n%100?(n/100).toLocaleString('en-US',{minimumFractionDigits:2}):(n/100).toLocaleString('en-US'));
 const int=(v,a,b)=>Math.min(b,Math.max(a,Math.round(+v)||0));
 let quote='';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}}
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(quote);$('msg').textContent='Estimate copied. Paste it into your email to us.'}catch{$('msg').textContent=quote}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(quote);$('msg').textContent='Copied. Paste it into your email to us.'}catch{$('msg').textContent=quote}};
 function boot(ok,draw){const go=d=>{let o=d;if(!ok(o))try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(ok(o))s=o;draw()};go()}
 
 const F=[['st','Staff at each location',1,5],['lo','Locations',1,50],['sh','New sheets a month, in total',0,50000],['ln','Mathwise + Adapatilla student logins',0,5000],['wl','Wonderskoot student logins',0,5000]];
@@ -17,12 +17,12 @@ function out(){const b=s.b,u=b?'a year':'a month',lt=LOGIN.find(l=>s.ln>=l[0]);
  const sum=l=>l.reduce((t,x)=>t+x[1],0);let l=mk('Centre',CENTRE,s.lo,SHEETS[1]),n='Centre plan';
  if(s.st===1&&s.lo===1){const t=mk('Tutor',TUTOR,1,SHEETS[0]);if(sum(t)<=sum(l)){l=t;n='Tutor plan'}}
  if(lt)l.push([`${s.ln} Mathwise + Adapatilla logins`,s.ln*c(lt[b+1])]);if(s.wl)l.push([`${s.wl} Wonderskoot logins`,s.wl*c(WL[b])]);
- const v=sum(l);$('plan').textContent='Best fit: '+n;$('lines').innerHTML=l.map(x=>`<li><span>${x[0]}</span><b>${usd(x[1])}</b></li>`).join('');$('tot').innerHTML=`${usd(v)} <small>${u}</small>`;
- $('per').textContent=s.ln?`Works out at ${usd(Math.round(v/s.ln/(b?12:1)))} a month for each student with a Mathwise + Adapatilla login.`:'One price, however many students you print for.';
- $('bm').setAttribute('aria-pressed',!b);$('by').setAttribute('aria-pressed',!!b);$('msg').textContent='';quote='Tutoring centre estimate: '+l.map(x=>`${x[0]}, ${usd(x[1])}`).join('; ')+`. Total ${usd(v)} ${u}, excluding applicable local taxes.`;save()}
+ const v=sum(l),N=s.ln+s.wl,ask=N>=QUOTE;$('plan').textContent=ask?'Your estimate':'Best fit: '+n;$('lines').innerHTML=l.map(x=>`<li><span>${x[0]}</span>${ask?'':`<b>${usd(x[1])}</b>`}</li>`).join('');$('tot').innerHTML=ask?'By quote':`${usd(v)} <small>${u}</small>`;
+ $('per').textContent=ask?`For ${QUOTE} student logins or more, we work out the price with you. Send us these details and we’ll reply with a quote.`:s.ln?`Works out at ${usd(Math.round(v/s.ln/(b?12:1)))} a month for each student with a Mathwise + Adapatilla login.`:'One price, however many students you print for.';
+ $('bm').setAttribute('aria-pressed',!b);$('by').setAttribute('aria-pressed',!!b);$('msg').textContent='';quote=ask?'Tutoring centre quote request: '+l.map(x=>x[0]).join('; ')+`. ${s.st} staff at each of ${s.lo} ${s.lo===1?'location':'locations'}, ${s.sh} new sheets a month, paying ${b?'yearly':'monthly'}.`:'Tutoring centre estimate: '+l.map(x=>`${x[0]}, ${usd(x[1])}`).join('; ')+`. Total ${usd(v)} ${u}, excluding applicable local taxes.`;$('tax').hidden=ask;$('ask').hidden=!ask;$('ask').href='mailto:info@thoughtlane.com?subject=Tutoring%20centre%20quote&body='+encodeURIComponent(quote);$('copy').textContent=ask?'Copy these details':'Copy this estimate';save()}
 function draw(){F.forEach(f=>$(f[0]).value=s[f[0]]);out()}
 F.forEach(f=>{const e=$(f[0]);e.oninput=()=>{s[f[0]]=int(e.value,f[2],f[3]);out()};e.onchange=()=>e.value=s[f[0]]});
 $('bm').onclick=()=>{s.b=0;out()};$('by').onclick=()=>{s.b=1;out()};
-$('tb').innerHTML=[['Tutor: 1 staff account, 100 new sheets a month',TUTOR],['Centre: up to 5 staff accounts, 500 new sheets a month',CENTRE],['Mathwise + Adapatilla login, 1–24 students, each',LOGIN[2].slice(1)],['Mathwise + Adapatilla login, 25–99 students, each',LOGIN[1].slice(1)],['Mathwise + Adapatilla login, 100+ students, each',LOGIN[0].slice(1)],['Wonderskoot login, each',WL],['100 more sheets a month',PACK]].map(r=>`<tr><td style="white-space:normal">${r[0]}</td>${r[1].map(v=>`<td>${usd(c(v))}</td>`).join('')}</tr>`).join('');
+$('tb').innerHTML=[['Tutor: 1 staff account, 100 new sheets a month',TUTOR],['Centre: up to 5 staff accounts, 500 new sheets a month',CENTRE],['Mathwise + Adapatilla login, 1–24 students, each',LOGIN[1].slice(1)],['Mathwise + Adapatilla login, 25–99 students, each',LOGIN[0].slice(1)],['Wonderskoot login, each',WL],['100 student logins or more'],['100 more sheets a month',PACK]].map(r=>`<tr><td style="white-space:normal">${r[0]}</td>${r[1]?r[1].map(v=>`<td>${usd(c(v))}</td>`).join(''):'<td>By quote</td><td>By quote</td>'}</tr>`).join('');
 boot(d=>d&&F.every(f=>Number.isFinite(d[f[0]])&&d[f[0]]>=f[2]&&d[f[0]]<=f[3])&&(d.b===0||d.b===1),draw);
 }
