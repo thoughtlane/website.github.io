@@ -35,7 +35,7 @@ function draw(){
   $('lines').innerHTML=r.lines.map(l=>`<li><span>${l.t}<small>${l.d}</small></span><b>${usd(l.v)}</b></li>`).join('')||'<li>Add a product to see your price.</li>';
   $('tot').innerHTML=`${usd(r.total)} <small>${u}</small>`;$('mt').innerHTML=`<b>${usd(r.total)}</b> ${u}`;
   const m=best(s.kids,0).total,y=best(s.kids,1).total;
-  $('per').textContent=!r.total?'':b?`Works out at ${usd(Math.round(y/12))} a month. After your two-week free trial, billed once a year.`:'After your two-week free trial, billed monthly. Cancel any time.';
+  $('per').textContent=!r.total?'':b?`Works out at ${usd(Math.round(y/12))} a month. Billed once a year.`:'Billed monthly. Cancel any time.';
   $('save').textContent=!r.total?'':b?`You save ${usd(m*12-y)} a year compared with paying monthly.`:`Pay yearly and save ${usd(m*12-y)} a year.`;
   const full=best(s.kids.map(x=>({...x,p:'wma'})),b).total,more=full-r.total;
   $('nudge').hidden=!(r.total&&more>0&&more<=(b?7000:701));
