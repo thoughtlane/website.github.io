@@ -1,6 +1,6 @@
 # Thoughtlane
 
-> Thoughtlane makes learning apps for families, schools and tutoring centres (Wonderskoot, Mathwise and Adapatilla) and enterprise software for compliance and sales teams (Docket and Prospector).
+> Thoughtlane makes fun, interactive and adaptive learning apps for families, schools and tutoring centres (Wonderskoot, Mathwise and Adapatilla), with a personalized tutor that meets learners where they are, and enterprise software for compliance and sales teams (Docket and Prospector).
 
 Contact: info@thoughtlane.com. Prices are in US dollars, before tax, and are listed on the pricing pages.
 
@@ -11,6 +11,12 @@ Contact: info@thoughtlane.com. Prices are in US dollars, before tax, and are lis
 - [Adapatilla](https://www.thoughtlane.com/products/adapatilla/): A personalized tutor for school subjects beyond math, for grade 5 and up. Previously called Adaptillo.
 - [For schools](https://www.thoughtlane.com/for-schools.html): How teachers assign work, see who is stuck and release marks.
 
+## Children's privacy
+
+- No advertisements and no advertising trackers.
+- Children's data is never sold, or given to other companies for their own use. Service providers, such as hosting and AI companies, get only what they need to run the apps.
+- Parents can ask to see, correct or delete their child's information. Details are in the [privacy policy](https://www.thoughtlane.com/privacy.html).
+
 ## Enterprise products
 
 - [Docket](https://www.thoughtlane.com/products/docket/): Document control and compliance software for documents, non-conformances, suppliers and contracts.
@@ -18,7 +24,7 @@ Contact: info@thoughtlane.com. Prices are in US dollars, before tax, and are lis
 
 ## Pricing
 
-- [Families](https://www.thoughtlane.com/pricing/family-pricing.html): Monthly and yearly plans, with the first two weeks free.
+- [Families](https://www.thoughtlane.com/pricing/family-pricing.html): Monthly and yearly plans, starting with a 14-day free limited trial.
 - [Schools](https://www.thoughtlane.com/pricing/school-pricing.html): Prices per student, by quote for 100 students or more, with a free six-week pilot in one class.
 - [Tutors and tutoring centres](https://www.thoughtlane.com/pricing/tutoring-centre-pricing.html): Plans for tutors and centres, with the first two weeks free.
 - [Enterprise](https://www.thoughtlane.com/pricing/#enterprise): Docket and Prospector are priced by quote.

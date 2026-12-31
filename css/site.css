@@ -65,6 +65,13 @@ ul,ol{margin:0;padding-left:20px}
 .ic.blue{--c:#1a5fd6}.ic.teal{--c:#08746d}.ic.sun{--c:#ffc93c;--o:#161a22}.ic.ink{--c:#161a22;--o:#fff}.ic.rose{--c:#c0276d;--o:#fff}
 .ic.big{width:56px;height:56px;border-radius:18px}.ic.big svg{width:30px;height:30px}
 
+/* how the learning apps teach */
+.ways4{margin-top:clamp(40px,5vw,68px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px clamp(32px,5vw,72px)}
+.ways4 h3{font-size:clamp(24px,2.4vw,32px);line-height:1.14}.ways4>div p{margin:14px 0 0;font-size:18px;color:var(--soft)}
+.ways4 ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 36px}
+.ways4 li{border-top:4px solid var(--hue);padding-top:14px}.ways4 h4{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}.ways4 li p{margin:0;color:var(--soft)}
+@media(max-width:940px){.ways4{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.ways4 ul{grid-template-columns:minmax(0,1fr);gap:24px}}
+
 /* children's privacy */
 .keep{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
 .keep li{background:var(--tint);border-radius:22px;padding:26px 24px 28px}.keep h3{margin:20px 0 8px;font-size:21px}.keep p{margin:0;color:var(--soft)}
