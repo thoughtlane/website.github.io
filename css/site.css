@@ -65,6 +65,12 @@ ul,ol{margin:0;padding-left:20px}
 .ic.blue{--c:#1a5fd6}.ic.teal{--c:#08746d}.ic.sun{--c:#ffc93c;--o:#161a22}.ic.ink{--c:#161a22;--o:#fff}.ic.rose{--c:#c0276d;--o:#fff}
 .ic.big{width:56px;height:56px;border-radius:18px}.ic.big svg{width:30px;height:30px}
 
+/* children's privacy */
+.keep{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.keep li{background:var(--tint);border-radius:22px;padding:26px 24px 28px}.keep h3{margin:20px 0 8px;font-size:21px}.keep p{margin:0;color:var(--soft)}
+.keepnote{margin-top:26px}
+@media(max-width:1080px){.keep{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.keep{grid-template-columns:minmax(0,1fr)}}
+
 /* page: stacked panels on a tinted ground, like the app window */
 main{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);padding:0 var(--gap) var(--gap)}
 .panel{background:#fff;border-radius:var(--r);padding:clamp(40px,6vw,88px) var(--pad);overflow:hidden}
