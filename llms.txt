@@ -42,6 +42,7 @@ Contact: info@thoughtlane.com. Prices are in US dollars, before tax, and are lis
 ## Policies
 
 - [Privacy](https://www.thoughtlane.com/privacy.html)
+- [Subprocessors](https://www.thoughtlane.com/subprocessors.html): The companies that help run the learning apps, and what each one gets.
 - [Fair use](https://www.thoughtlane.com/fair-use-policy.html)
 - [Terms](https://www.thoughtlane.com/terms.html)
 - [Accessibility](https://www.thoughtlane.com/accessibility.html)
