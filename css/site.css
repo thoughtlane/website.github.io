@@ -72,6 +72,12 @@ ul,ol{margin:0;padding-left:20px}
 .ways4 li{border-top:4px solid var(--hue);padding-top:14px}.ways4 h4{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}.ways4 li p{margin:0;color:var(--soft)}
 @media(max-width:940px){.ways4{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.ways4 ul{grid-template-columns:minmax(0,1fr);gap:24px}}
 
+/* how much is ready to use */
+.counts{margin-bottom:clamp(28px,3.4vw,44px)}.counts h3{font-size:clamp(22px,2vw,27px);line-height:1.2;margin-bottom:20px}
+.counts ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--gap)}
+.counts li{color:var(--soft);line-height:1.35;padding-right:12px}.counts b{display:block;margin-bottom:6px;font-size:clamp(36px,4.2vw,56px);font-weight:650;letter-spacing:-.034em;line-height:1;color:var(--deep)}
+@media(max-width:640px){.counts ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* children's privacy */
 .keep{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
 .keep li{background:var(--tint);border-radius:22px;padding:26px 24px 28px}.keep h3{margin:20px 0 8px;font-size:21px}.keep p{margin:0;color:var(--soft)}

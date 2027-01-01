@@ -6,7 +6,7 @@ Contact: info@thoughtlane.com. Prices are in US dollars, before tax, and are lis
 
 ## Learning products
 
-- [Wonderskoot](https://www.thoughtlane.com/products/wonderskoot/): Over 2,400 learning games and animated lessons for ages 2 to grade 12, best for elementary. Parents can set up a 52-week plan that follows the topics of the Ontario, England or California curriculum, at the pace they choose. Previously called Wonderloop.
+- [Wonderskoot](https://www.thoughtlane.com/products/wonderskoot/): Over 2,900 learning games and lessons for ages 2 to grade 12, best for elementary. Parents can set up a 52-week plan that follows the topics of the Ontario, England or California curriculum, at the pace they choose. Previously called Wonderloop.
 - [Mathwise](https://www.thoughtlane.com/products/mathwise/): Math courses and practice for grade 5 and up. It checks each line a student writes and gives a hint instead of the answer.
 - [Adapatilla](https://www.thoughtlane.com/products/adapatilla/): A personalized tutor for school subjects beyond math, for grade 5 and up. Previously called Adaptillo.
 - [For schools](https://www.thoughtlane.com/for-schools.html): How teachers assign work, see who is stuck and release marks.
