@@ -1,3 +1,10 @@
+// Counts which pages are opened, for our own report. No cookie, no name, and nothing after ? or # is sent.
+if (location.hostname.endsWith('thoughtlane.com') && !navigator.webdriver) {
+  fetch('https://myclassroom.thoughtlane.com/_gateway/visit', {
+    method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true,
+    body: JSON.stringify({ page: location.pathname, from: document.referrer.includes('//' + location.host + '/') ? '' : document.referrer.split('/').slice(0, 3).join('/') }),
+  }).catch(() => {});
+}
 (() => {
   const nav = document.getElementById('nav'), burger = document.getElementById('burger'), menu = document.getElementById('products');
   const year = document.getElementById('year');
