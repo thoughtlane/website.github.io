@@ -1,0 +1,12 @@
+/* Blog pages. Loads after site.css. */
+.post{max-width:775px!important}
+.post>p,.post li{font-size:18px;line-height:1.65}
+.post>p{margin-bottom:18px}
+.post .shot{margin:32px 0 8px}
+.post .cap{margin:0 0 30px}
+.post .scroll{overflow-x:auto}
+.post .src{margin-top:52px;padding-top:22px;border-top:1px solid var(--line)}
+.post .src h2{font-size:20px}.post .src li{font-size:15px;line-height:1.5;color:var(--soft)}
+.hero.post-top{text-align:left}.hero.post-top>*{max-width:775px}.hero.post-top .lead{margin-inline:auto}
+.back{font-weight:600;color:var(--deep);text-decoration:none;display:block;margin-bottom:18px}.back:hover{text-decoration:underline}
+.for{font-size:15px;color:var(--soft);margin-top:16px}

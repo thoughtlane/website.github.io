@@ -219,3 +219,5 @@ mark{background:#ffc93c;color:#161a22;border-radius:6px;padding:1px 7px;font-wei
 .story p{font-size:clamp(18px,1.5vw,20px);line-height:1.6;margin:0 0 18px}.story p:last-child{margin:0}
 .ic.sun,.ic.blue,.ic.teal{background:none}.ic img{width:100%;height:100%;display:block}
 .wm{display:block;height:auto;max-width:100%;margin-bottom:8px}
+
+@media(min-width:941px) and (max-width:1120px){.nav a,.nav summary{padding-inline:8px;white-space:nowrap}.nav .btn{padding-inline:15px;margin-left:4px}.nav .drop a{white-space:normal}}

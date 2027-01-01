@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How our apps decide what comes next | Thoughtlane</title>
+<meta name="description" content="What adaptive learning means in Adapatilla and Wonderskoot: how we estimate what a student knows, what changes because of it, and what stays with the teacher.">
+<link rel="canonical" href="https://www.thoughtlane.com/blogs/how-adaptive-learning-works.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Thoughtlane">
+<meta property="og:url" content="https://www.thoughtlane.com/blogs/how-adaptive-learning-works.html">
+<meta property="og:title" content="How our apps decide what comes next">
+<meta property="og:description" content="What adaptive learning means in Adapatilla and Wonderskoot: how we estimate what a student knows, what changes because of it, and what stays with the teacher.">
+<meta property="og:image" content="https://www.thoughtlane.com/assets/social/thoughtlane.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thoughtlane: progress, by design. Learning and enterprise products.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.thoughtlane.com/#organization","name":"Thoughtlane","url":"https://www.thoughtlane.com/","logo":{"@type":"ImageObject","url":"https://www.thoughtlane.com/assets/icon-512.png","width":512,"height":512}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.thoughtlane.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.thoughtlane.com/blogs/"},{"@type":"ListItem","position":3,"name":"How our apps decide what comes next","item":"https://www.thoughtlane.com/blogs/how-adaptive-learning-works.html"}]},{"@type":"BlogPosting","headline":"How our apps decide what comes next","description":"What adaptive learning means in Adapatilla and Wonderskoot: how we estimate what a student knows, what changes because of it, and what stays with the teacher.","url":"https://www.thoughtlane.com/blogs/how-adaptive-learning-works.html","mainEntityOfPage":"https://www.thoughtlane.com/blogs/how-adaptive-learning-works.html","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","image":"https://www.thoughtlane.com/assets/social/thoughtlane.png","author":{"@id":"https://www.thoughtlane.com/#organization"},"publisher":{"@id":"https://www.thoughtlane.com/#organization"}}]}</script>
+<link rel="icon" href="../assets/thoughtlane-mark-lite.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=20270101b">
+<link rel="stylesheet" href="blog.css?v=20270101">
+</head>
+<body data-hue="teal">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+<a class="logo" href="../index.html"><img src="../assets/thoughtlane-mark-lite.svg" alt="" width="46" height="46">Thoughtlane</a>
+<button class="btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<details id="products"><summary>Products</summary><div class="drop"><div><b>Learning</b><a href="../products/wonderskoot/index.html"><span class="ic sun " aria-hidden="true"><img src="../assets/wonderskoot-icon.svg" alt="" width="40" height="40"></span><span>Wonderskoot</span><small>Games and lessons, age 2 to grade 12</small></a><a href="../products/mathwise/index.html"><span class="ic blue " aria-hidden="true"><img src="../assets/mathwise-icon.svg" alt="" width="40" height="40"></span><span>Mathwise</span><small>Math that meets you where you are</small></a><a href="../products/adapatilla/index.html"><span class="ic teal " aria-hidden="true"><img src="../assets/adapatilla-icon.svg" alt="" width="40" height="40"></span><span>Adapatilla</span><small>Learning that adapts as you grow</small></a></div><div><b>Enterprise</b><a href="../products/docket/index.html"><span class="ic ink " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4"/></svg></span><span>Docket</span><small>Compliance that keeps work moving</small></a><a href="../products/prospector/index.html"><span class="ic rose " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></span><span>Prospector</span><small>Your sales pipeline, step by step</small></a></div></div></details>
+<a href="../for-schools.html">For schools</a>
+<a href="../pricing/index.html">Pricing</a>
+<a href="../blogs/index.html" aria-current="page">Blog</a>
+<a href="../index.html#about">About</a>
+<a href="../work-with-us.html">Work With Us</a>
+<a class="btn main" href="../index.html#contact">Contact us</a>
+</nav></div></header>
+<main id="main">
+<section class="hero post-top" id="how-adaptive-learning-works"><a class="back" href="index.html">‹ All posts</a><h1>How our apps decide what comes next</h1><p class="lead">“Adaptive” gets used for almost anything. Here is what it means in Adapatilla and Wonderskoot, including the parts that are only an estimate.</p><p class="for"><time datetime="2026-12-31">December 31, 2026</time> · Adapatilla and Wonderskoot · 3 minute read</p></section>
+<section class="panel"><article class="prose post"><p>Two students can both score 70% and need completely different things next. One had a slow start and has now got it. The other guessed well twice and is about to hit a wall. A single score can’t tell them apart, so Adapatilla looks at the order of the answers too.</p>
+<h2>Starting from “we don’t know yet”</h2>
+<p>An Adapatilla lesson is a set of levels. In each one, students read a short passage and answer questions in their own words. Behind every level there is an estimate of how likely it is that the student really knows it.</p>
+<p>One part of that estimate is called Bayesian knowledge tracing. It comes from research on programming tutors in the 1990s, and it makes room for two everyday facts: people sometimes guess right, and people who know something sometimes slip. Here is how it moves with our usual settings.</p>
+<div class="scroll"><table><thead><tr><th>What happened</th><th>Chance the student knows it</th></tr></thead><tbody><tr><td>No answers yet</td><td>10%</td></tr><tr><td>First answer is right</td><td>53%</td></tr><tr><td>Second answer is right</td><td>89%</td></tr><tr><td>Third answer is right</td><td>98%</td></tr><tr><td>Or the third answer is wrong</td><td>65%</td></tr></tbody></table></div>
+<p>One right answer isn’t enough to be sure, and one mistake doesn’t wipe out what came before. We combine this number with three others: one that allows for how hard the question was, one that gives recent answers more weight, and a plain average of recent scores.</p>
+<h2>What changes because of it</h2>
+<ul><li><b>The pass mark moves a little.</b> The teacher sets it, and 70% is the usual start. For a student who is finding a level hard, it can drop by up to 10 points. For a student who is flying through, it can rise by up to 5.</li><li><b>The next topic can change.</b> Some lessons are built as a map of connected topics. There, Adapatilla suggests which open topic to take next, based on how the last one went. If a student is stuck, it leans toward going over things again. Other lessons simply go in order.</li><li><b>Finished levels come back.</b> A level returns for review after a day, then after three, and then at longer gaps if it keeps going well.</li></ul>
+<figure class="shot"><img loading="lazy" src="../assets/img/teacher-class.webp" alt="Class view naming two students who could use help, with the reason for each" width="1515" height="1059"></figure><p class="cap">The class view says who could use help, and why.</p>
+<h2>The teacher still decides</h2>
+<p>AI suggests a mark for each written answer. Unless a school has turned on automatic marking, a teacher accepts it, changes it or sends the work back, and the estimate only updates after that. An AI mistake that a teacher corrects never becomes part of the picture of that student.</p>
+<h2>A simpler version for younger kids</h2>
+<p>In <a href="../products/wonderskoot/index.html">Wonderskoot</a> we keep it plainer. Menus show what fits the child’s grade, and each skill is marked as Started, Getting there or Strong. A skill usually becomes Strong after a child has finished four different games or lessons for it, and not all in one sitting.</p>
+<p>The times tables go a step further. A sum your child misses, such as 7 × 8, is more likely to turn up again, and sums they know turn up less.</p>
+<h2>What it can’t tell you</h2>
+<p>These numbers are estimates. With only a few answers they can jump around, and they don’t know that a student slept badly or was sick last week. They aren’t grades, and they don’t prove that a lesson worked. We use them to point at something worth a look. The best next step is still to read what the student wrote.</p><div class="src"><h2>Research we mention</h2><ul><li>Corbett, A. T., &amp; Anderson, J. R. (1994). <a href="https://link.springer.com/doi/10.1007/BF01099821">Knowledge tracing: Modeling the acquisition of procedural knowledge</a>. User Modeling and User-Adapted Interaction, 4, 253–278.</li></ul></div></article></section>
+<section class="panel tint"><h2 style="margin-bottom:22px">More to read</h2><div class="rows"><a href="blooms-taxonomy-in-practice.html" style="text-decoration:none"><b>From remembering to creating: how we use Bloom’s taxonomy</b><span>Knowing a definition and being able to argue with it are different skills. Adapatilla has practice for both, sorted by the kind of thinking it asks for.</span></a><a href="learning-through-games.html" style="text-decoration:none"><b>What makes a learning game worth playing</b><span>A game can teach, or it can just hand out points. Here is how we use stars, contests and streaks, and where we try to hold back.</span></a><a href="remembering-what-you-learn.html" style="text-decoration:none"><b>Three ways to remember it next week</b><span>Rereading feels like studying. Testing yourself, waiting a while and mixing topics all feel worse, and they tend to work better.</span></a></div></section>
+</main>
+<footer class="foot">
+<div class="cols"><div><a class="logo" href="../index.html"><img src="../assets/thoughtlane-mark-lite.svg" alt="" width="46" height="46">Thoughtlane</a><p>Progress, by design. Learning and enterprise products.</p></div>
+<div><b>Learning</b><a href="../products/wonderskoot/index.html">Wonderskoot</a><a href="../products/mathwise/index.html">Mathwise</a><a href="../products/adapatilla/index.html">Adapatilla</a></div><div><b>Enterprise</b><a href="../products/docket/index.html">Docket</a><a href="../products/prospector/index.html">Prospector</a></div>
+<div><b>Explore</b><a href="../for-schools.html">For schools</a><a href="../pricing/index.html">Pricing</a><a href="../guides/index.html">Guides</a><a href="../blogs/index.html">Blog</a><a href="../work-with-us.html">Work With Us</a><a href="../join.html">Join the community</a><a href="../index.html#contact">Contact</a></div>
+<div><b>Policies</b><a href="../privacy.html">Privacy</a><a href="../subprocessors.html">Subprocessors</a><a href="../fair-use-policy.html">Fair use</a><a href="../terms.html">Terms</a><a href="../accessibility.html">Accessibility</a></div></div>
+<div class="end"><span>© <span id="year">2026</span> Thoughtlane. All rights reserved.</span><a href="mailto:info@thoughtlane.com">info@thoughtlane.com</a></div>
+</footer>
+<script src="../js/site.js?v=20270101"></script>
+</body>
+</html>

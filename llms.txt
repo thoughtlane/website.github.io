@@ -35,6 +35,15 @@ Contact: info@thoughtlane.com. Prices are in US dollars, before tax, and are lis
 - [Getting started with Mathwise](https://www.thoughtlane.com/guides/mathwise.html)
 - [Getting started with Adapatilla](https://www.thoughtlane.com/guides/adapatilla.html)
 
+## Blog
+
+- [Why learn with AI now, and not later](https://www.thoughtlane.com/blogs/why-learn-with-ai-now.html): AI will keep getting better. Why students should learn to work with it now, what research says can go wrong, and five habits that help.
+- [How our apps decide what comes next](https://www.thoughtlane.com/blogs/how-adaptive-learning-works.html): What adaptive learning means in Adapatilla and Wonderskoot: how we estimate what a student knows, what changes because of it, and what stays with the teacher.
+- [From remembering to creating: how we use Bloom’s taxonomy](https://www.thoughtlane.com/blogs/blooms-taxonomy-in-practice.html): How Adapatilla matches its practice types to the six levels of Bloom’s taxonomy, with one topic worked through from flash cards to a project.
+- [What makes a learning game worth playing](https://www.thoughtlane.com/blogs/learning-through-games.html): How Thoughtlane uses games, stars, contests and streaks, where we hold back, and what research says about rewarding children for learning.
+- [Three ways to remember it next week](https://www.thoughtlane.com/blogs/remembering-what-you-learn.html): Retrieval practice, spaced repetition and interleaving in plain words, how they work in Mathwise and Adapatilla, and how to do them with paper.
+- [Why we give a hint and not the answer](https://www.thoughtlane.com/blogs/hints-instead-of-answers.html): How hints, second tries and a simple “how sure are you?” work in Mathwise and Adapatilla, and why we let students struggle a little.
+
 ## Careers
 
 - [Work With Us](https://www.thoughtlane.com/work-with-us.html): Paid part-time internships for students 14 or older in the Greater Toronto Area.
