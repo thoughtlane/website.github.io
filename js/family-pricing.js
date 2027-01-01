@@ -55,6 +55,16 @@ $('bm').onclick=()=>{s.b=0;draw()};$('by').onclick=()=>{s.b=1;draw()};
 KEYS.forEach(x=>$('p'+x).onchange=e=>{const k=s.kids[s.i];k.p=KEYS.filter(z=>z===x?e.target.checked:k.p.includes(z)).join('');draw()});
 $('nudge').onclick=()=>{s.kids.forEach(k=>k.p='wma');draw()};
 $('go').onclick=()=>{location.href=signUp()};
+// Payments open with one setting at myclassroom (BILLING_CHECKOUT). Its price list says so, and is asked on each click. Until then, or when it can't be reached, we say that we can't take payments yet.
+const LIVE='https://myclassroom.thoughtlane.com/',LATER='We’re not ready to take payments yet. We’re in a trial period today, and we’ll open payments in a couple of days. Until then, you can start the 14-day free limited trial. It needs no card.';
+$('subscribe').onclick=async()=>{
+  const b=$('subscribe');b.disabled=true;$('msg').textContent='';
+  let open=false;
+  try{const r=await fetch(LIVE+'prices.json',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout?.(8000)});open=r.ok&&(await r.json()).payments===true}catch{}
+  b.disabled=false;
+  if(open)location.href=LIVE+'administration/plan.html?plan='+s.kids.map(key).filter(Boolean).join(',')+'&billing='+(s.b?'yearly':'monthly');
+  else $('msg').textContent=LATER;
+};
 $('demo').onclick=()=>{if(DEMO_URL)location.href=DEMO_URL;else $('dmsg').innerHTML='The demo isn’t open yet. <a href="mailto:info@thoughtlane.com?subject=Demo">Email us</a> and we’ll tell you when it is.'};
 $('ctr').onclick=()=>{location.href=CONTACT_URL};
 const cards=()=>{$('plans').innerHTML=PLANS.map((p,i)=>`<button type="button" data-i="${i}"><span>${p.t}</span><b>${usd(c(p.p[0]))} a month</b><small>${p.d}</small><small>or ${usd(c(p.p[1]))} a year</small></button>`).join('')};
