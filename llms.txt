@@ -37,6 +37,7 @@ Contact: info@thoughtlane.com. Prices are in US dollars, before tax, and are lis
 
 ## Blog
 
+- [How we keep children’s data safe](https://www.thoughtlane.com/blogs/how-we-keep-childrens-data-safe.html): How Wonderskoot, Mathwise and Adapatilla protect children’s data: what we don’t collect, who can see it, AI limits, encryption, and how to delete it.
 - [Why learn with AI now, and not later](https://www.thoughtlane.com/blogs/why-learn-with-ai-now.html): AI will keep getting better. Why students should learn to work with it now, what research says can go wrong, and five habits that help.
 - [How our apps decide what comes next](https://www.thoughtlane.com/blogs/how-adaptive-learning-works.html): What adaptive learning means in Adapatilla and Wonderskoot: how we estimate what a student knows, what changes because of it, and what stays with the teacher.
 - [From remembering to creating: how we use Bloom’s taxonomy](https://www.thoughtlane.com/blogs/blooms-taxonomy-in-practice.html): How Adapatilla matches its practice types to the six levels of Bloom’s taxonomy, with one topic worked through from flash cards to a project.
