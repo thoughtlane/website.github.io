@@ -37,7 +37,7 @@
     margin-top: 0;
   }
   h3 {
-    color: var(--accent);
+    color: #b04e00;
     margin-top: -8px;
     font-weight: 600;
   }
@@ -213,7 +213,7 @@ parts like LEDs from getting “flooded” and burning out.</p>
 Law</h3>
 <p>Electrical engineers describe this relationship with a simple
 rule:</p>
-<pre><code>Voltage = Current × Resistance
+<pre tabindex="0"><code>Voltage = Current × Resistance
    (V)   =   (I)   ×    (R)</code></pre>
 <p>In our loop analogy: <strong>how hard the pump pushes (voltage)
 determines how much water flows (current), and that depends on how
@@ -431,7 +431,7 @@ colored/highlighted strips show which holes are secretly connected to
 each other:</p>
 <p><img src="https://docs.sunfounder.com/projects/elite-explorer-kit/fr/latest/_images/breadboard_internal.png" alt="Breadboard internal wiring diagram showing connected rows and power rails" style="max-width:500px; display:block; margin: 10px 0;"></p>
 <p>The same idea, drawn out simply:</p>
-<pre><code>   + - - - - - - - - - - - - - - - - - - - - - - -  +   &lt;- Top power rail (+)
+<pre tabindex="0"><code>   + - - - - - - - - - - - - - - - - - - - - - - -  +   &lt;- Top power rail (+)
    - - - - - - - - - - - - - - - - - - - - - - - -  -   &lt;- Top power rail (-)
 
    a b c d e   f g h i j
@@ -498,7 +498,7 @@ that can be read from any angle, in any lighting, even by robots on an
 assembly line.</p>
 <h3 id="the-standard-4-band-code">The standard 4-band code</h3>
 <p><img src="https://docs.sunfounder.com/projects/elite-explorer-kit/fr/latest/_images/resistance_card.jpg" alt="Resistor color code reference card" style="max-width:500px; display:block; margin: 10px 0;"></p>
-<pre><code>  [Band 1] [Band 2] [Band 3]  [Band 4]
+<pre tabindex="0"><code>  [Band 1] [Band 2] [Band 3]  [Band 4]
      |         |        |         |
    1st       2nd    Multiplier  Tolerance
    digit     digit   (x 10^n)   (+/- %)</code></pre>
@@ -766,28 +766,28 @@ command-line tool does everything the IDE does, just typed instead of
 clicked. This is a great option for a classroom because you can write
 <strong>one script</strong> that every kid runs the same way.</p>
 <p><strong>Step 1: Install arduino-cli via Homebrew</strong></p>
-<pre class="bash"><code>brew install arduino-cli</code></pre>
+<pre class="bash" tabindex="0"><code>brew install arduino-cli</code></pre>
 <p><strong>Step 2: Set up the ESP32 board support (one-time
 setup)</strong></p>
-<pre class="bash"><code>arduino-cli config init
+<pre class="bash" tabindex="0"><code>arduino-cli config init
 arduino-cli config add board_manager.additional_urls https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
 arduino-cli core update-index
 arduino-cli core install esp32:esp32</code></pre>
 <p><strong>Step 3: Organize your sketch folder correctly</strong></p>
 <p>arduino-cli (like the IDE) requires your code file to be named
 exactly the same as its containing folder:</p>
-<pre><code>RobotCar/
+<pre tabindex="0"><code>RobotCar/
 └── RobotCar.ino      &lt;- your code from Part 5 goes here</code></pre>
 <p><strong>Step 4: Find your board’s port</strong></p>
 <p>Plug in the ESP32-CAM-MB programmer, then run:</p>
-<pre class="bash"><code>arduino-cli board list</code></pre>
+<pre class="bash" tabindex="0"><code>arduino-cli board list</code></pre>
 <p>Look for something like <code>/dev/cu.usbserial-1420</code> or
 <code>/dev/cu.wchusbserial1420</code> — that’s your <code>PORT</code>
 for the next step. Every USB cable/hub combination can show a slightly
 different name, so re-run this command if a different kid’s laptop shows
 something else.</p>
 <p><strong>Step 5: Compile and upload</strong></p>
-<pre class="bash"><code>arduino-cli compile --fqbn esp32:esp32:esp32cam RobotCar
+<pre class="bash" tabindex="0"><code>arduino-cli compile --fqbn esp32:esp32:esp32cam RobotCar
 arduino-cli upload -p /dev/cu.usbserial-XXXX --fqbn esp32:esp32:esp32cam RobotCar</code></pre>
 <p>(Replace <code>/dev/cu.usbserial-XXXX</code> with whatever
 <code>board list</code> showed you.)</p>
@@ -804,7 +804,7 @@ too.</p>
 <p>To make this genuinely one-command-simple for a classroom (kids just
 plug in and run one thing), save this as <code>upload.sh</code> inside
 your project folder:</p>
-<pre class="bash"><code>#!/bin/bash
+<pre class="bash" tabindex="0"><code>#!/bin/bash
 # upload.sh - compiles and uploads RobotCar.ino to a connected ESP32-CAM
 
 SKETCH_DIR=&quot;RobotCar&quot;
@@ -832,10 +832,10 @@ arduino-cli upload -p &quot;$PORT&quot; --fqbn $FQBN $SKETCH_DIR
 
 echo &quot;🎉 Done! Disconnect USB and power your car from its battery.&quot;</code></pre>
 <p>Make it runnable once:</p>
-<pre class="bash"><code>chmod +x upload.sh</code></pre>
+<pre class="bash" tabindex="0"><code>chmod +x upload.sh</code></pre>
 <p>Then every time a student wants to upload their code, they just plug
 in and run:</p>
-<pre class="bash"><code>./upload.sh</code></pre>
+<pre class="bash" tabindex="0"><code>./upload.sh</code></pre>
 <p>This automatically finds the port, compiles, and uploads — no menus,
 no guessing which port is theirs.</p>
 <hr />
@@ -846,7 +846,7 @@ webpage</strong> with drive buttons your phone can tap. 3.
 <strong>Decides who’s in charge</strong>: if a phone command arrived in
 the last 500 milliseconds, follow it. Otherwise, drive autonomously and
 avoid obstacles.</p>
-<pre class="cpp"><code>#include &lt;WiFi.h&gt;
+<pre class="cpp" tabindex="0"><code>#include &lt;WiFi.h&gt;
 #include &lt;WebServer.h&gt;
 
 // ---------- WiFi Settings ----------
@@ -1181,13 +1181,13 @@ web server (port 81)</strong> so it doesn’t slow down your button
 presses on the main control page (port 80).</p>
 <h3 id="step-1-add-these-includes-to-the-very-top-of-your-sketch">Step
 1: Add these includes to the very top of your sketch</h3>
-<pre class="cpp"><code>#include &quot;esp_camera.h&quot;
+<pre class="cpp" tabindex="0"><code>#include &quot;esp_camera.h&quot;
 #include &quot;esp_http_server.h&quot;</code></pre>
 <h3
 id="step-2-add-the-camera-pin-definitions-standard-for-ai-thinker-esp32-cam-boards">Step
 2: Add the camera pin definitions (standard for AI-Thinker ESP32-CAM
 boards)</h3>
-<pre class="cpp"><code>// ---------- Camera Pins (AI-Thinker ESP32-CAM board) ----------
+<pre class="cpp" tabindex="0"><code>// ---------- Camera Pins (AI-Thinker ESP32-CAM board) ----------
 #define PWDN_GPIO_NUM     32
 #define RESET_GPIO_NUM    -1
 #define XCLK_GPIO_NUM      0
@@ -1222,7 +1222,7 @@ using a simple <strong>I/O expander chip</strong> (like a PCF8574) — an
 advanced extension for older/more confident students.</p>
 <h3 id="step-3-add-the-camera-setup-function">Step 3: Add the camera
 setup function</h3>
-<pre class="cpp"><code>bool initCamera() {
+<pre class="cpp" tabindex="0"><code>bool initCamera() {
   camera_config_t config;
   config.ledc_channel = LEDC_CHANNEL_2; // uses a different channel than our motors!
   config.ledc_timer = LEDC_TIMER_2;
@@ -1249,7 +1249,7 @@ setup function</h3>
 }</code></pre>
 <h3 id="step-4-add-the-streaming-server-runs-on-port-81">Step 4: Add the
 streaming server (runs on port 81)</h3>
-<pre class="cpp"><code>httpd_handle_t streamServer = NULL;
+<pre class="cpp" tabindex="0"><code>httpd_handle_t streamServer = NULL;
 
 static esp_err_t streamHandler(httpd_req_t *req) {
   camera_fb_t *fb = NULL;
@@ -1293,7 +1293,7 @@ void startCameraServer() {
 <code>setup()</code></h3>
 <p>Add these two lines inside <code>setup()</code>, right after
 <code>WiFi.softAP(...)</code>:</p>
-<pre class="cpp"><code>if (initCamera()) {
+<pre class="cpp" tabindex="0"><code>if (initCamera()) {
   startCameraServer();
   Serial.println(&quot;Camera stream ready!&quot;);
 } else {
@@ -1306,10 +1306,10 @@ id="step-6-point-the-webpage-at-the-cameras-stream-port-81-not-80">Step
 car’s IP address <strong>with <code>:81</code></strong> added, since the
 camera runs on a separate port from the button server. Replace this
 line:</p>
-<pre class="html"><code>&lt;img src=&quot;/stream&quot; style=&quot;width:90%; margin-top:10px; border-radius:10px;&quot;&gt;</code></pre>
+<pre class="html" tabindex="0"><code>&lt;img src=&quot;/stream&quot; style=&quot;width:90%; margin-top:10px; border-radius:10px;&quot;&gt;</code></pre>
 <p>with (using JavaScript to build the correct address
 automatically):</p>
-<pre class="html"><code>&lt;img id=&quot;camStream&quot; style=&quot;width:90%; margin-top:10px; border-radius:10px;&quot;&gt;
+<pre class="html" tabindex="0"><code>&lt;img id=&quot;camStream&quot; style=&quot;width:90%; margin-top:10px; border-radius:10px;&quot;&gt;
 &lt;script&gt;
   document.getElementById(&#39;camStream&#39;).src =
     &#39;http://&#39; + window.location.hostname + &#39;:81/stream&#39;;
