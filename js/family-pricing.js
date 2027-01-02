@@ -11,14 +11,15 @@ today();
 // The trial starts by making an account, with no card. site.js keeps a referral code in the tl_ref cookie, and it goes along here too.
 const SIGNUP='https://myclassroom.thoughtlane.com/login?mode=signup&as=parent';
 const signUp=()=>{const ref=/(?:^|; )tl_ref=([0-9A-Z]{4,20})(?:;|$)/.exec(document.cookie)?.[1];return SIGNUP+(ref?'&ref='+ref:'')};
-const CONTACT_URL='tutoring-centre-pricing.html',DEMO_URL='';
+const CONTACT_URL='tutoring-centre-pricing.html';
 const NAME={w:'Wonderskoot',m:'Mathwise',a:'Adapatilla'},KEYS=['w','m','a'],$=i=>document.getElementById(i),c=n=>Math.round(n*100);
-const usd=n=>'$'+(n%100?(n/100).toFixed(2):(n/100).toLocaleString('en-US'));
-const two=(u,ca)=>ca==null?usd(u):`US${usd(u)} / CA${usd(ca)}`;
+const amount=n=>'$'+(n%100?(n/100).toFixed(2):(n/100).toLocaleString('en-US'));
+// T: the plans in the money that the page shows now. The switch is in js/prices.js.
+const inCad=()=>!!CA&&window.tlPrices?.currency?.()==='cad',now=()=>inCad()?CA:US,cash=n=>(inCad()?'CA':'US')+amount(n);
 const title=k=>k==='wma'?'All Access':[...k].map(x=>NAME[x]).join(' + ');
 const key=k=>KEYS.filter(x=>k.p.includes(x)).join('');
 let s={b:0,i:0,kids:[{g:6,p:'wm'}]};
-function best(kids,b,T=US){
+function best(kids,b,T=now()){
   const all=kids.map((k,i)=>({n:'Child '+(i+1),k:key(k)})).filter(x=>x.k).sort((x,y)=>T[y.k][b]-T[x.k][b]);
   const one=x=>({t:title(x.k),d:x.n,v:c(T[x.k][b])}),sum=l=>l.reduce((t,x)=>t+x.v,0);
   let lines=all.map(one);
@@ -29,25 +30,25 @@ function best(kids,b,T=US){
   }
   return{lines,total:sum(lines)};
 }
-const PLANS=['w','m','a','wm','wa','ma','wma'].map(k=>({t:title(k),d:{w:'Ages 2 to grade 12',m:'Grade 5 and up',a:'Grade 5 and up',ma:'Grade 5 and up',wma:'Best value from grade 5'}[k]||'Grade 5 and up',k,p:PRICE[k],kids:[{g:k==='w'?2:6,p:k}]}))
-  .concat({t:'Family All Access',d:'2 children, all three products',k:'all',p:FAMILY,kids:[{g:2,p:'wma'},{g:6,p:'wma'}]});
+const PLANS=['w','m','a','wm','wa','ma','wma'].map(k=>({t:title(k),d:{w:'Ages 2 to grade 12',m:'Grade 5 and up',a:'Grade 5 and up',ma:'Grade 5 and up',wma:'Best value from grade 5'}[k]||'Grade 5 and up',k,kids:[{g:k==='w'?2:6,p:k}]}))
+  .concat({t:'Family All Access',d:'2 children, all three products',k:'all',kids:[{g:2,p:'wma'},{g:6,p:'wma'}]});
 $('grade').innerHTML=Array.from({length:14},(_,i)=>i-1).map(g=>`<option value="${g}">${g<0?'Preschool':g?'Grade '+g:'Kindergarten'}</option>`).join('');
 $('nums').innerHTML=['Pre','K',...Array.from({length:12},(_,g)=>g+1)].map(g=>`<span>${g}</span>`).join('');
 function draw(){
-  const b=s.b,k=s.kids[s.i],u=b?'a year':'a month',r=best(s.kids,b),ca=CA&&best(s.kids,b,CA),cv=f=>ca?f(CA):null,same=ca&&ca.lines.length===r.lines.length&&ca.lines.every((l,i)=>l.t===r.lines[i].t),sign=CA?'US':'';
+  const b=s.b,k=s.kids[s.i],u=b?'a year':'a month',r=best(s.kids,b),T=now();
   $('kids').innerHTML=s.kids.map((_,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===s.i}">Child ${i+1}</button>`).join('')+(s.kids.length<MAX?'<button type="button" data-i="add">Add a child</button>':'');
   $('bm').setAttribute('aria-pressed',!b);$('by').setAttribute('aria-pressed',!!b);
   $('gl').textContent=`Child ${s.i+1} is in`;$('grade').value=k.g;$('rm').hidden=s.kids.length<2;
-  KEYS.forEach(x=>{const on=k.p.includes(x);$('p'+x).checked=on;$('t'+x).textContent=on?'Added':'Add';$('c'+x).innerHTML=`${sign}${usd(c(PRICE[x][b]))} <small>${u}</small>${CA?`<small class="ca">CA${usd(c(CA[x][b]))} ${u} in Canada</small>`:''}`;if(x!=='w')$('w'+x).hidden=k.g>4});
-  $('lines').innerHTML=r.lines.map((l,i)=>`<li><span>${l.t}<small>${l.d}</small></span><b>${same?`US${usd(l.v)}<br>CA${usd(ca.lines[i].v)}`:sign+usd(l.v)}</b></li>`).join('')||'<li>Add a product to see your price.</li>';
-  $('tot').innerHTML=`${sign}${usd(r.total)} <small>${u}</small>${ca?`<span class="ca">CA${usd(ca.total)} <small>${u} with a card from Canada</small></span>`:''}`;$('mt').innerHTML=`<b>${two(r.total,ca?.total)}</b> ${u}`;
-  const m=best(s.kids,0).total,y=best(s.kids,1).total,cm=cv(T=>best(s.kids,0,T).total),cy=cv(T=>best(s.kids,1,T).total),yr=two(m*12-y,ca?cm*12-cy:null);
-  $('per').textContent=!r.total?'':b?`Works out at ${two(Math.round(y/12),ca?Math.round(cy/12):null)} a month. Billed once a year.`:'Billed monthly. Cancel any time.';
+  KEYS.forEach(x=>{const on=k.p.includes(x);$('p'+x).checked=on;$('t'+x).textContent=on?'Added':'Add';$('c'+x).innerHTML=`${cash(c(T[x][b]))} <small>${u}</small>`;if(x!=='w')$('w'+x).hidden=k.g>4});
+  $('lines').innerHTML=r.lines.map(l=>`<li><span>${l.t}<small>${l.d}</small></span><b>${cash(l.v)}</b></li>`).join('')||'<li>Add a product to see your price.</li>';
+  $('tot').innerHTML=`${cash(r.total)} <small>${u}</small>`;$('mt').innerHTML=`<b>${cash(r.total)}</b> ${u}`;
+  const m=best(s.kids,0).total,y=best(s.kids,1).total,yr=cash(m*12-y);
+  $('per').textContent=!r.total?'':b?`Works out at ${cash(Math.round(y/12))} a month. Billed once a year.`:'Billed monthly. Cancel any time.';
   $('save').textContent=!r.total?'':b?`You save ${yr} a year compared with paying monthly.`:`Pay yearly and save ${yr} a year.`;
-  const every=s.kids.map(x=>({...x,p:'wma'})),more=best(every,b).total-r.total;
-  $('nudge').hidden=!(r.total&&more>0&&more<=(b?7000:701));
-  $('nudge').textContent=`Get all three products${s.kids.length>1?' for every child':''} for ${two(more,ca?best(every,b,CA).total-ca.total:null)} more`;
-  $('first').textContent='The trial needs no card, and nothing is charged when it ends.'+(r.total?` If you want to go on after that, you choose a plan yourself. This one is ${two(r.total,ca?.total)} ${u} plus any tax, and renews until you cancel.`:'');
+  const every=s.kids.map(x=>({...x,p:'wma'})),more=best(every,b).total-r.total,us=best(every,b,US).total-best(s.kids,b,US).total;
+  $('nudge').hidden=!(r.total&&us>0&&us<=(b?7000:701));
+  $('nudge').textContent=`Get all three products${s.kids.length>1?' for every child':''} for ${cash(more)} more`;
+  $('first').textContent='The trial needs no card, and nothing is charged when it ends.'+(r.total?` If you want to go on after that, you choose a plan yourself. This one is ${cash(r.total)} ${u} plus any tax, and renews until you cancel.`:'');
   try{localStorage.setItem('plan-v1',JSON.stringify(s))}catch{}
   
 }
@@ -59,18 +60,19 @@ KEYS.forEach(x=>$('p'+x).onchange=e=>{const k=s.kids[s.i];k.p=KEYS.filter(z=>z==
 $('nudge').onclick=()=>{s.kids.forEach(k=>k.p='wma');draw()};
 $('go').onclick=()=>{location.href=signUp()};
 // Payments open with one setting at myclassroom (BILLING_CHECKOUT). Its price list says so, and is asked on each click. Until then, or when it can't be reached, we say that we can't take payments yet.
-const LIVE='https://myclassroom.thoughtlane.com/',LATER='We’re not ready to take payments yet. We’re in a trial period today, and we’ll open payments in a couple of days. Until then, you can start the 14-day free limited trial. It needs no card.';
+const LIVE='https://myclassroom.thoughtlane.com/',LATER='Payments open in a couple of days. You can start the 14-day free limited trial now. It needs no card.';
 $('subscribe').onclick=async()=>{
   const b=$('subscribe');b.disabled=true;$('msg').textContent='';
   let open=false;
   try{const r=await fetch(LIVE+'prices.json',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout?.(8000)});open=r.ok&&(await r.json()).payments===true}catch{}
   b.disabled=false;
-  if(open)location.href=LIVE+'administration/plan.html?plan='+s.kids.map(key).filter(Boolean).join(',')+'&billing='+(s.b?'yearly':'monthly');
+  if(open)location.href=LIVE+'administration/plan.html?plan='+s.kids.map(key).filter(Boolean).join(',')+'&billing='+(s.b?'yearly':'monthly')+(CA?'&currency='+(inCad()?'cad':'usd'):'');
   else $('msg').textContent=LATER;
 };
-$('demo').onclick=()=>{if(DEMO_URL)location.href=DEMO_URL;else $('dmsg').innerHTML='The demo isn’t open yet. <a href="mailto:info@thoughtlane.com?subject=Demo">Email us</a> and we’ll tell you when it is.'};
+// The demo is the free limited trial. The address in the page works without this; with it, a referral code goes along.
+$('demo').onclick=()=>{$('demo').href=signUp()};
 $('ctr').onclick=()=>{location.href=CONTACT_URL};
-const price=(p,b)=>two(c(p.p[b]),CA?c(CA[p.k][b]):null);
+const price=(p,b)=>cash(c(now()[p.k][b]));
 const cards=()=>{$('plans').innerHTML=PLANS.map((p,i)=>`<button type="button" data-i="${i}"><span>${p.t}</span><b>${price(p,0)} a month</b><small>${p.d}</small><small>or ${price(p,1)} a year</small></button>`).join('')};
 cards();
 $('plans').onclick=e=>{const x=e.target.closest('button');if(!x)return;s.kids=PLANS[x.dataset.i].kids.map(k=>({...k}));s.i=0;draw();document.getElementById('build').scrollIntoView();$('bm').focus({preventScroll:true})};

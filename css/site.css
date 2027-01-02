@@ -221,3 +221,7 @@ mark{background:#ffc93c;color:#161a22;border-radius:6px;padding:1px 7px;font-wei
 .wm{display:block;height:auto;max-width:100%;margin-bottom:8px}
 
 @media(min-width:941px) and (max-width:1120px){.nav a,.nav summary{padding-inline:8px;white-space:nowrap}.nav .btn{padding-inline:15px;margin-left:4px}.nav .drop a{white-space:normal}}
+/* the switch between USD and CAD (js/prices.js) */
+.money{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:20px!important}.money[hidden]{display:none}.money>div{display:inline-flex;padding:4px;gap:4px;border-radius:999px;background:#fff;border:1.5px solid var(--field)}
+.money button,.px .money button{font:600 16px/1.2 inherit;font-family:inherit;min-height:44px;min-width:72px;padding:9px 18px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}.money button:hover,.px .money button:hover{background:var(--tint)}
+.money [aria-pressed=true],.money [aria-pressed=true]:hover,.px .money [aria-pressed=true],.px .money [aria-pressed=true]:hover{background:var(--hue);color:var(--on-hue)}.money small{font-size:15px;color:var(--soft)}
