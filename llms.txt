@@ -39,6 +39,7 @@ The learning apps open at https://myclassroom.thoughtlane.com, where a family ca
 
 ## Blog
 
+- [Why your password needs a partner](https://www.thoughtlane.com/blogs/add-a-second-way-to-log-in.html): What passkeys, authenticator apps and sign-in codes do, why a password alone is easy to lose, how to add a second step in myclassroom, and what to do if you lose your phone.
 - [How we keep children’s data safe](https://www.thoughtlane.com/blogs/how-we-keep-childrens-data-safe.html): How Wonderskoot, Mathwise and Adapatilla protect children’s data: what we don’t collect, who can see it, AI limits, encryption, and how to delete it.
 - [Why learn with AI now, and not later](https://www.thoughtlane.com/blogs/why-learn-with-ai-now.html): AI will keep getting better. Why students should learn to work with it now, what research says can go wrong, and five habits that help.
 - [How our apps decide what comes next](https://www.thoughtlane.com/blogs/how-adaptive-learning-works.html): What adaptive learning means in Adapatilla and Wonderskoot: how we estimate what a student knows, what changes because of it, and what stays with the teacher.
