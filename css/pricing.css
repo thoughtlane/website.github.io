@@ -51,3 +51,4 @@
 @media(max-width:820px){.calc,.pics,.two,.cards,.big3{grid-template-columns:minmax(0,1fr)}.card>svg{height:150px}.pics img{height:auto;aspect-ratio:16/9}}
 @media(max-width:640px){.lim,#plans{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:1fr;gap:4px}.nums{font-size:13px}.px th,.px td{padding:12px 8px;font-size:15px}.scroll .name{position:sticky;left:0;background:#fff;white-space:normal;width:34vw}}
 .out li span{min-width:0}.out li b{flex:none;white-space:nowrap}#ask{display:flex;width:100%;margin-bottom:10px}#ask[hidden]{display:none}
+.ca{display:block}.tot .ca,#tot .ca{font-size:28px;margin-top:8px}.pr small.ca{margin-top:6px}#lines b,.out li b{text-align:right;white-space:nowrap}
